@@ -4,6 +4,87 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // 0. Live External Content Synchronization (from content.js)
+    function applySiteContent(content) {
+        if (!content) return;
+
+        function getNested(obj, path) {
+            return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined) ? acc[part] : null, obj);
+        }
+
+        // Apply text content
+        document.querySelectorAll('[data-content]').forEach(el => {
+            const key = el.getAttribute('data-content');
+            const val = getNested(content, key);
+            if (val !== null && val !== undefined) {
+                el.textContent = val;
+            }
+        });
+
+        // Apply raw HTML content
+        document.querySelectorAll('[data-content-html]').forEach(el => {
+            const key = el.getAttribute('data-content-html');
+            const val = getNested(content, key);
+            if (val !== null && val !== undefined) {
+                el.innerHTML = val;
+            }
+        });
+
+        // Apply meta tags
+        document.querySelectorAll('[data-content-meta]').forEach(el => {
+            const key = el.getAttribute('data-content-meta');
+            const val = getNested(content, key);
+            if (val !== null && val !== undefined) {
+                el.setAttribute('content', val);
+            }
+        });
+
+        // Document Title
+        if (content.meta && content.meta.title) {
+            document.title = content.meta.title;
+        }
+
+        // WhatsApp URLs
+        if (content.contact && content.contact.phoneRaw && content.contact.whatsappGreeting) {
+            const digits = content.contact.phoneRaw.replace(/\D/g, '');
+            const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(content.contact.whatsappGreeting)}`;
+            document.querySelectorAll('[data-content-wa]').forEach(el => {
+                el.setAttribute('href', waUrl);
+            });
+        }
+
+        // Phone URLs
+        if (content.contact && content.contact.phoneRaw) {
+            document.querySelectorAll('[data-content-phone]').forEach(el => {
+                el.setAttribute('href', `tel:${content.contact.phoneRaw}`);
+            });
+        }
+
+        // Email URLs
+        if (content.contact && content.contact.email) {
+            document.querySelectorAll('[data-content-email]').forEach(el => {
+                el.setAttribute('href', `mailto:${content.contact.email}`);
+            });
+        }
+
+        // Form Placeholders
+        if (content.contactSection && content.contactSection.form) {
+            const f = content.contactSection.form;
+            const nameInput = document.getElementById('formName');
+            const phoneInput = document.getElementById('formPhone');
+            const emailInput = document.getElementById('formEmail');
+            const msgInput = document.getElementById('formChildAge');
+            if (nameInput && f.namePlaceholder) nameInput.placeholder = f.namePlaceholder;
+            if (phoneInput && f.phonePlaceholder) phoneInput.placeholder = f.phonePlaceholder;
+            if (emailInput && f.emailPlaceholder) emailInput.placeholder = f.emailPlaceholder;
+            if (msgInput && f.messagePlaceholder) msgInput.placeholder = f.messagePlaceholder;
+        }
+    }
+
+    if (typeof SITE_CONTENT !== 'undefined') {
+        applySiteContent(SITE_CONTENT);
+    }
+
     // 1. Mobile Navigation Menu Toggle
     const mobileToggle = document.getElementById('mobileMenuToggle');
     const mainNav = document.getElementById('mainNav');
@@ -130,10 +211,16 @@ document.addEventListener('DOMContentLoaded', () => {
             );
 
             // Display success feedback
-            showFormStatus('תודה רבה! פנייתך נשלחה בהצלחה. מור תחזור אליך בהקדם לתיאום שיחת היכרות.', 'success');
+            const successMsg = (typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT.contactSection && SITE_CONTENT.contactSection.form && SITE_CONTENT.contactSection.form.successMessage)
+                ? SITE_CONTENT.contactSection.form.successMessage
+                : 'תודה רבה! פנייתך נשלחה בהצלחה. מור תחזור אליך בהקדם לתיאום שיחת היכרות.';
+            showFormStatus(successMsg, 'success');
 
             // Trigger mailto client
-            const mailtoUrl = `mailto:mor.hershkovitz.cbt@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+            const clinicEmail = (typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT.contact && SITE_CONTENT.contact.email)
+                ? SITE_CONTENT.contact.email
+                : 'mor.hershkovitz.cbt@gmail.com';
+            const mailtoUrl = `mailto:${clinicEmail}?subject=${emailSubject}&body=${emailBody}`;
             
             // Allow a short delay so the user sees the confirmation message before opening client
             setTimeout(() => {
