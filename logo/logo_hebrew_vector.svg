@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@500;700&amp;family=Heebo:wght@500;700&amp;family=Rubik:wght@500;700&amp;family=Varela+Round&amp;family=Frank+Ruhl+Libre:wght@600;700&amp;display=swap');
+
+      .bg-circle { fill: #FAF7F2; }
+      .outer-ring { fill: none; stroke: #C67B5C; stroke-width: 2.5; }
+      .inner-ring { fill: none; stroke: #5A7854; stroke-width: 1.5; stroke-dasharray: 4,3; }
+      
+      /* Base font style - can be styled via parent or classes */
+      .curved-text {
+        font-family: 'Rubik', 'Heebo', 'Assistant', 'Varela Round', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        fill: #2D2622;
+        letter-spacing: 2.5px;
+      }
+
+      .curved-text-sub {
+        font-family: 'Rubik', 'Heebo', 'Assistant', 'Varela Round', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        fill: #5A7854;
+        letter-spacing: 2px;
+      }
+
+      .artwork-stroke { stroke: #5A7854; fill: none; stroke-linecap: round; }
+      .artwork-fill-terracotta { fill: #C67B5C; }
+      .artwork-fill-sage { fill: #5A7854; }
+      .artwork-accent { fill: #D4A373; }
+    </style>
+
+    <!-- Path for top text (clockwise) -->
+    <path id="textArcTop" d="M 65,250 A 185,185 0 0,1 435,250" fill="none" />
+    <!-- Path for bottom text (counter-clockwise so text remains upright) -->
+    <path id="textArcBottom" d="M 65,250 A 185,185 0 0,0 435,250" fill="none" />
+  </defs>
+
+  <!-- Background and Rings -->
+  <circle cx="250" cy="250" r="240" class="bg-circle" />
+  <circle cx="250" cy="250" r="236" class="outer-ring" />
+  <circle cx="250" cy="250" r="226" class="inner-ring" />
+
+  <!-- Perimeter Curved Text (Native Hebrew) -->
+  <text class="curved-text" text-anchor="middle">
+    <textPath href="#textArcTop" startOffset="50%">מור הרשקוביץ • CBT לילדים ונוער</textPath>
+  </text>
+
+  <text class="curved-text-sub" text-anchor="middle">
+    <textPath href="#textArcBottom" startOffset="50%">פסיכותרפיה התנהגותית קוגניטיבית • M.A ייעוץ חינוכי</textPath>
+  </text>
+
+  <!-- Central Dandelion & Soaring Birds Artwork -->
+  <g transform="translate(250, 255)">
+    <!-- Stem -->
+    <path d="M 0,80 Q 2,20 -2,-20" stroke="#5A7854" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    
+    <!-- Leaves -->
+    <path d="M -2,75 C -15,65 -22,45 -18,30 C -12,38 -8,45 -2,52" fill="#5A7854" opacity="0.85" />
+    <path d="M 1,68 C 14,58 20,40 16,25 C 10,34 6,40 1,48" fill="#5A7854" opacity="0.85" />
+
+    <!-- Dandelion Core -->
+    <circle cx="-2" cy="-20" r="8" fill="#C67B5C" />
+    <circle cx="-2" cy="-20" r="5" fill="#D4A373" />
+
+    <!-- Dandelion Spores / Rays -->
+    <!-- Center puff rays -->
+    <line x1="-2" y1="-20" x2="-45" y2="-45" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="-55" y2="-20" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="-45" y2="5" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="-25" y2="25" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="-20" y2="-65" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="10" y2="-70" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="35" y2="-60" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="-2" y2="-72" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="25" y2="-35" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="30" y2="-10" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="-2" y1="-20" x2="20" y2="15" stroke="#C67B5C" stroke-width="1.2" stroke-linecap="round" />
+
+    <!-- Fluff Tips -->
+    <circle cx="-45" cy="-45" r="2.5" fill="#C67B5C" />
+    <circle cx="-55" cy="-20" r="2.5" fill="#C67B5C" />
+    <circle cx="-45" cy="5" r="2.5" fill="#C67B5C" />
+    <circle cx="-25" cy="25" r="2" fill="#C67B5C" />
+    <circle cx="-20" cy="-65" r="2.5" fill="#C67B5C" />
+    <circle cx="10" cy="-70" r="2.5" fill="#C67B5C" />
+    <circle cx="35" cy="-60" r="2.5" fill="#C67B5C" />
+    <circle cx="-2" cy="-72" r="2.5" fill="#C67B5C" />
+    <circle cx="25" cy="-35" r="2" fill="#C67B5C" />
+    <circle cx="30" cy="-10" r="2" fill="#C67B5C" />
+    <circle cx="20" cy="15" r="2" fill="#C67B5C" />
+
+    <!-- Floating Airborne Seeds Moving Toward Right & Up -->
+    <g transform="translate(45, -55) rotate(20)">
+      <line x1="0" y1="0" x2="14" y2="-12" stroke="#C67B5C" stroke-width="1" />
+      <circle cx="14" cy="-12" r="2" fill="#C67B5C" />
+      <path d="M 12,-14 Q 14,-10 16,-12" stroke="#C67B5C" stroke-width="0.8" fill="none" />
+    </g>
+
+    <g transform="translate(65, -80) rotate(35)">
+      <line x1="0" y1="0" x2="16" y2="-14" stroke="#C67B5C" stroke-width="1" />
+      <circle cx="16" cy="-14" r="2.2" fill="#C67B5C" />
+      <path d="M 14,-16 Q 16,-12 18,-14" stroke="#C67B5C" stroke-width="0.8" fill="none" />
+    </g>
+
+    <g transform="translate(35, -95) rotate(15)">
+      <line x1="0" y1="0" x2="12" y2="-10" stroke="#C67B5C" stroke-width="1" />
+      <circle cx="12" cy="-10" r="1.8" fill="#C67B5C" />
+    </g>
+
+    <g transform="translate(85, -60) rotate(45)">
+      <line x1="0" y1="0" x2="14" y2="-10" stroke="#C67B5C" stroke-width="1" />
+      <circle cx="14" cy="-10" r="2" fill="#C67B5C" />
+    </g>
+
+    <!-- Seeds Morphing into Small Flying Birds (Symbol of Freedom & Resilience) -->
+    <!-- Bird 1 -->
+    <path d="M 75,-110 Q 80,-116 88,-115 Q 92,-119 96,-115 Q 89,-112 85,-110 Z" fill="#5A7854" />
+    <!-- Bird 2 -->
+    <path d="M 98,-85 Q 104,-91 112,-89 Q 116,-93 120,-89 Q 113,-86 109,-84 Z" fill="#C67B5C" />
+    <!-- Bird 3 (Higher up) -->
+    <path d="M 85,-135 Q 91,-142 100,-140 Q 104,-145 109,-140 Q 101,-137 96,-134 Z" fill="#5A7854" opacity="0.8" />
+  </g>
+</svg>
