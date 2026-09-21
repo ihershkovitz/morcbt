@@ -44,7 +44,7 @@
         <div class="container">
             <div class="header-inner">
                 <a href="#top" class="brand-link" aria-label="דף הבית של מור הרשקוביץ CBT">
-                    <img src="logo/logo_uplift.jpg" alt="מור הרשקוביץ - סמל הקליניקה" class="brand-logo-img">
+                    <img src="logo/logo_circular_dualtone.jpg" alt="מור הרשקוביץ - סמל הקליניקה" class="brand-logo-img">
                     <div class="brand-text-wrap">
                         <span class="brand-name">מור הרשקוביץ</span>
                         <span class="brand-tagline">CBT לילדים ונוער | ייעוץ חינוכי M.A</span>
@@ -100,7 +100,7 @@
 
                     <div class="hero-visual">
                         <div class="hero-banner-frame">
-                            <img src="banner/banner_uplift.jpg" alt="קליניקת הטיפול הנעימה והמזמינה של מור הרשקוביץ" class="hero-banner-img">
+                            <img src="banner/banner_play_therapy.jpg" alt="קליניקת הטיפול הנעימה והמזמינה של מור הרשקוביץ" class="hero-banner-img">
                         </div>
                         <div class="hero-floating-card">
                             <div class="floating-icon">
@@ -349,7 +349,7 @@
                 <div class="about-grid">
                     <div class="about-image-card">
                         <div class="about-logo-frame">
-                            <img src="logo/logo_uplift.jpg" alt="מור הרשקוביץ - קליניקה לטיפול CBT לילדים ונוער">
+                            <img src="logo/logo_circular_dualtone.jpg" alt="מור הרשקוביץ - קליניקה לטיפול CBT לילדים ונוער">
                         </div>
                         <div class="about-experience-badge">
                             <i class="fas fa-heart"></i> 17 שנות ליווי וטיפול
@@ -614,6 +614,70 @@
             </a>
         </div>
     </aside>
+
+    <!-- Design Preview Switcher Modal & Button -->
+    <button class="preview-switcher-btn" id="previewSwitcherBtn" aria-label="בחירת לוגו ובאנר לתצוגה">
+        <i class="fas fa-palette"></i>
+        <span>בחירת לוגו ובאנר</span>
+    </button>
+
+    <div class="preview-modal-backdrop" id="previewModal">
+        <div class="preview-modal" role="dialog" aria-modal="true">
+            <button class="preview-modal-close" id="closePreviewModal" aria-label="סגירה">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 style="font-size: 1.3rem; margin-bottom: 6px;">התאמת תצוגה לקליניקה</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                לחצו על כל אפשרות כדי להחליף מיד את הלוגו והבאנר באתר ולראות כיצד הם משתלבים בעיצוב.
+            </p>
+
+            <div class="preview-section-title">
+                <i class="fas fa-circle-notch" style="color: var(--primary);"></i>
+                <span>בחירת סגנון לוגו עגול</span>
+            </div>
+            <div class="preview-grid" id="logoOptionsGrid">
+                <div class="preview-option-card active" data-type="logo" data-src="logo/logo_circular_dualtone.jpg">
+                    <img src="logo/logo_circular_dualtone.jpg" alt="דואל-טון עגול" class="preview-thumb logo-thumb">
+                    <div class="preview-card-title">דואל-טון עגול<br><small style="color: var(--text-muted);">עברית + אנגלית</small></div>
+                </div>
+                <div class="preview-option-card" data-type="logo" data-src="logo/logo_circular_hebrew.jpg">
+                    <img src="logo/logo_circular_hebrew.jpg" alt="חותם בוטני עברי" class="preview-thumb logo-thumb">
+                    <div class="preview-card-title">חותם בוטני<br><small style="color: var(--text-muted);">עברית בלבד</small></div>
+                </div>
+                <div class="preview-option-card" data-type="logo" data-src="logo/logo_circular_sans.jpg">
+                    <img src="logo/logo_circular_sans.jpg" alt="סאנס מודרני" class="preview-thumb logo-thumb">
+                    <div class="preview-card-title">סאנס מודרני<br><small style="color: var(--text-muted);">טקסט מעוגל</small></div>
+                </div>
+                <div class="preview-option-card" data-type="logo" data-src="logo/logo_uplift.jpg">
+                    <img src="logo/logo_uplift.jpg" alt="סמל פתוח" class="preview-thumb logo-thumb">
+                    <div class="preview-card-title">סמל פתוח<br><small style="color: var(--text-muted);">מינימליסטי</small></div>
+                </div>
+            </div>
+
+            <div class="preview-section-title">
+                <i class="fas fa-image" style="color: var(--primary);"></i>
+                <span>בחירת תמונת באנר</span>
+            </div>
+            <div class="preview-grid" id="bannerOptionsGrid">
+                <div class="preview-option-card active" data-type="banner" data-src="banner/banner_play_therapy.jpg">
+                    <img src="banner/banner_play_therapy.jpg" alt="חדר משחק ויצירה" class="preview-thumb">
+                    <div class="preview-card-title">חדר משחק ויצירה<br><small style="color: var(--text-muted);">שולחן טיפול ומשחקים</small></div>
+                </div>
+                <div class="preview-option-card" data-type="banner" data-src="banner/banner_illustrated.jpg">
+                    <img src="banner/banner_illustrated.jpg" alt="איור מחבר" class="preview-thumb">
+                    <div class="preview-card-title">איור חם ומחבר<br><small style="color: var(--text-muted);">אמנותי ואמפתי</small></div>
+                </div>
+                <div class="preview-option-card" data-type="banner" data-src="banner/banner_serene_lounge.jpg">
+                    <img src="banner/banner_serene_lounge.jpg" alt="לאונג' מרגיע" class="preview-thumb">
+                    <div class="preview-card-title">לאונג' מרגיע<br><small style="color: var(--text-muted);">ספת בוקלה ועץ זית</small></div>
+                </div>
+                <div class="preview-option-card" data-type="banner" data-src="banner/banner_uplift.jpg">
+                    <img src="banner/banner_uplift.jpg" alt="פינת ייעוץ" class="preview-thumb">
+                    <div class="preview-card-title">פינת ייעוץ קלאסית<br><small style="color: var(--text-muted);">כורסאות טיפול</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

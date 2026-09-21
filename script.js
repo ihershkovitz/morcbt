@@ -149,4 +149,71 @@ document.addEventListener('DOMContentLoaded', () => {
         formStatus.textContent = msg;
         formStatus.className = `form-status ${type}`;
     }
+
+    // 5. Design Preview Switcher Interaction & LocalStorage Persistence
+    const switcherBtn = document.getElementById('previewSwitcherBtn');
+    const previewModal = document.getElementById('previewModal');
+    const closeModalBtn = document.getElementById('closePreviewModal');
+    const logoCards = document.querySelectorAll('.preview-option-card[data-type="logo"]');
+    const bannerCards = document.querySelectorAll('.preview-option-card[data-type="banner"]');
+    const brandLogoImgs = document.querySelectorAll('.brand-logo-img, .about-logo-frame img');
+    const heroBannerImg = document.querySelector('.hero-banner-img');
+
+    // Restore saved choices
+    const savedLogo = localStorage.getItem('morcbt_selected_logo');
+    const savedBanner = localStorage.getItem('morcbt_selected_banner');
+
+    if (savedLogo) {
+        brandLogoImgs.forEach(img => img.src = savedLogo);
+        logoCards.forEach(card => {
+            card.classList.toggle('active', card.dataset.src === savedLogo);
+        });
+    }
+
+    if (savedBanner && heroBannerImg) {
+        heroBannerImg.src = savedBanner;
+        bannerCards.forEach(card => {
+            card.classList.toggle('active', card.dataset.src === savedBanner);
+        });
+    }
+
+    if (switcherBtn && previewModal) {
+        switcherBtn.addEventListener('click', () => {
+            previewModal.classList.add('open');
+        });
+
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', () => {
+                previewModal.classList.remove('open');
+            });
+        }
+
+        previewModal.addEventListener('click', (e) => {
+            if (e.target === previewModal) {
+                previewModal.classList.remove('open');
+            }
+        });
+
+        // Logo selection
+        logoCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const src = card.dataset.src;
+                brandLogoImgs.forEach(img => img.src = src);
+                logoCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                localStorage.setItem('morcbt_selected_logo', src);
+            });
+        });
+
+        // Banner selection
+        bannerCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const src = card.dataset.src;
+                if (heroBannerImg) heroBannerImg.src = src;
+                bannerCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                localStorage.setItem('morcbt_selected_banner', src);
+            });
+        });
+    }
 });
