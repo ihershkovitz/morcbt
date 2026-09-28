@@ -1247,6 +1247,11 @@ textarea.form-control {
     height: 240px;
   }
 
+  /* Hide redundant hero buttons on mobile since sticky bottom bar handles WhatsApp & Call */
+  .hero-cta-group {
+    display: none;
+  }
+
   .mobile-action-bar {
     display: block;
   }
@@ -1255,16 +1260,6 @@ textarea.form-control {
 @media (max-width: 480px) {
   .trust-grid {
     grid-template-columns: 1fr;
-  }
-
-  .hero-cta-group {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .btn-primary-wa,
-  .btn-secondary-phone {
-    justify-content: center;
   }
 
   .contact-form-card {
