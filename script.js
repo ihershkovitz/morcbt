@@ -163,144 +163,193 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 4. Contact Form Validation & Submission
+    // 4. Honest Zero-Backend Inquiry Composer (WhatsApp, Email Draft & Copy)
     const contactForm = document.getElementById('clinicContactForm');
     const formStatus = document.getElementById('formStatus');
+    const formEmailBtn = document.getElementById('formEmailBtn');
+    const formCopyBtn = document.getElementById('formCopyBtn');
 
-    if (contactForm && formStatus) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+    function getFormCopy(key, fallback) {
+        if (typeof SITE_CONTENT !== 'undefined' &&
+            SITE_CONTENT.contactSection &&
+            SITE_CONTENT.contactSection.form &&
+            SITE_CONTENT.contactSection.form[key]) {
+            return SITE_CONTENT.contactSection.form[key];
+        }
+        return fallback;
+    }
 
-            const name = document.getElementById('formName').value.trim();
-            const phone = document.getElementById('formPhone').value.trim();
-            const email = document.getElementById('formEmail').value.trim();
-            const message = document.getElementById('formChildAge').value.trim();
-
-            // Name validation
-            if (!name || name.length < 2) {
-                showFormStatus('אנא הזינו שם מלא תקין', 'error');
-                return;
-            }
-
-            // Phone validation (Israeli phone regex: 05X-XXXXXXX or landline)
-            const cleanPhone = phone.replace(/[\s\-\(\)]/g, '');
-            const phoneRegex = /^0(5\d|7\d|[23489])\d{7}$/;
-            if (!phoneRegex.test(cleanPhone)) {
-                showFormStatus('אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 052-3367127)', 'error');
-                return;
-            }
-
-            // Optional email validation if filled
-            if (email) {
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    showFormStatus('אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק', 'error');
-                    return;
-                }
-            }
-
-            // Prepare friendly mailto and WhatsApp options
-            const emailSubject = encodeURIComponent(`פנייה חדשה מהאתר - ${name}`);
-            const emailBody = encodeURIComponent(
-                `שלום מור,\n\nהתקבלה פנייה חדשה מהאתר:\n` +
-                `שם מלא: ${name}\n` +
-                `טלפון: ${phone}\n` +
-                `דוא"ל: ${email || 'לא צוין'}\n` +
-                `פרטי הפנייה / גיל הילד:\n${message || 'לא צוין'}\n\n` +
-                `בברכה,\nפנייה מאתר הקליניקה`
-            );
-
-            // Display success feedback
-            const successMsg = (typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT.contactSection && SITE_CONTENT.contactSection.form && SITE_CONTENT.contactSection.form.successMessage)
-                ? SITE_CONTENT.contactSection.form.successMessage
-                : 'תודה רבה! פנייתך נשלחה בהצלחה. מור תחזור אליך בהקדם לתיאום שיחת היכרות.';
-            showFormStatus(successMsg, 'success');
-
-            // Trigger mailto client
-            const clinicEmail = (typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT.contact && SITE_CONTENT.contact.email)
-                ? SITE_CONTENT.contact.email
-                : 'mor.hershkovitz.cbt@gmail.com';
-            const mailtoUrl = `mailto:${clinicEmail}?subject=${emailSubject}&body=${emailBody}`;
-            
-            // Allow a short delay so the user sees the confirmation message before opening client
-            setTimeout(() => {
-                window.location.href = mailtoUrl;
-            }, 600);
-
-            // Reset form fields
-            contactForm.reset();
-        });
+    function collectFormData() {
+        return {
+            name: document.getElementById('formName').value.trim(),
+            phone: document.getElementById('formPhone').value.trim(),
+            email: document.getElementById('formEmail').value.trim(),
+            message: document.getElementById('formChildAge').value.trim()
+        };
     }
 
     function showFormStatus(msg, type) {
+        if (!formStatus) return;
         formStatus.textContent = msg;
         formStatus.className = `form-status ${type}`;
     }
 
-    // 5. Design Preview Switcher Interaction & LocalStorage Persistence
-    const switcherBtn = document.getElementById('previewSwitcherBtn');
-    const previewModal = document.getElementById('previewModal');
-    const closeModalBtn = document.getElementById('closePreviewModal');
-    const logoCards = document.querySelectorAll('.preview-option-card[data-type="logo"]');
-    const bannerCards = document.querySelectorAll('.preview-option-card[data-type="banner"]');
-    const brandLogoImgs = document.querySelectorAll('.brand-logo-img, .about-logo-frame img');
-    const heroBannerImg = document.querySelector('.hero-banner-img');
-
-    // Restore saved choices
-    const savedLogo = localStorage.getItem('morcbt_selected_logo');
-    const savedBanner = localStorage.getItem('morcbt_selected_banner');
-
-    if (savedLogo) {
-        brandLogoImgs.forEach(img => img.src = savedLogo);
-        logoCards.forEach(card => {
-            card.classList.toggle('active', card.dataset.src === savedLogo);
-        });
-    }
-
-    if (savedBanner && heroBannerImg) {
-        heroBannerImg.src = savedBanner;
-        bannerCards.forEach(card => {
-            card.classList.toggle('active', card.dataset.src === savedBanner);
-        });
-    }
-
-    if (switcherBtn && previewModal) {
-        switcherBtn.addEventListener('click', () => {
-            previewModal.classList.add('open');
-        });
-
-        if (closeModalBtn) {
-            closeModalBtn.addEventListener('click', () => {
-                previewModal.classList.remove('open');
-            });
+    function validateFormData(data) {
+        if (!data.name || data.name.length < 2) {
+            showFormStatus('אנא הזינו שם מלא תקין', 'error');
+            return false;
         }
 
-        previewModal.addEventListener('click', (e) => {
-            if (e.target === previewModal) {
-                previewModal.classList.remove('open');
+        const cleanPhone = data.phone.replace(/[\s\-\(\)]/g, '');
+        const phoneRegex = /^0(5\d|7\d|[23489])\d{7}$/;
+        if (!phoneRegex.test(cleanPhone)) {
+            showFormStatus('אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 052-3367127)', 'error');
+            return false;
+        }
+
+        if (data.email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                showFormStatus('אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק', 'error');
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    function buildInquiryText(data) {
+        const lines = [
+            'שלום מור,',
+            'אשמח לתיאום שיחת היכרות ראשונית:'
+        ];
+        if (data.name) lines.push(`שם מלא: ${data.name}`);
+        if (data.phone) lines.push(`טלפון לחזרה: ${data.phone}`);
+        if (data.email) lines.push(`דוא"ל: ${data.email}`);
+        if (data.message) lines.push(`גיל הילד/ה ותמצית הפנייה:\n${data.message}`);
+        return lines.join('\n');
+    }
+
+    async function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (_) {
+                // Fall through to temporary textarea fallback
+            }
+        }
+
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.top = '0';
+        tempArea.style.left = '-9999px';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.focus({ preventScroll: true });
+        tempArea.select();
+        tempArea.setSelectionRange(0, text.length);
+
+        let copied = false;
+        try {
+            copied = document.execCommand('copy');
+        } catch (_) {
+            copied = false;
+        }
+        document.body.removeChild(tempArea);
+        return copied;
+    }
+
+    if (contactForm && formStatus) {
+        // Primary action: open pre-filled WhatsApp message without resetting inputs
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = collectFormData();
+            if (!validateFormData(data)) return;
+
+            const phoneRaw = (typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT.contact && SITE_CONTENT.contact.phoneRaw)
+                ? SITE_CONTENT.contact.phoneRaw
+                : '+972523367127';
+            const digits = phoneRaw.replace(/\D/g, '');
+            const inquiryText = buildInquiryText(data);
+            const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(inquiryText)}`;
+
+            const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+            if (win) {
+                showFormStatus(
+                    getFormCopy(
+                        'whatsappStatusMessage',
+                        'נפתחה עבורכם הודעת WhatsApp מוכנה עם הפרטים — יש לעבור לחלון שנפתח וללחוץ על שליחה. הפרטים נשארו בטופס במקרה הצורך.'
+                    ),
+                    'success'
+                );
+            } else {
+                showFormStatus(
+                    getFormCopy(
+                        'whatsappPopupBlockedMessage',
+                        'הדפדפן חסם פתיחת חלון חדש ל-WhatsApp. ניתן ללחוץ על "העתקת פרטי הפנייה" או לפנות ישירות בטלפון/וואטסאפ.'
+                    ),
+                    'error'
+                );
             }
         });
 
-        // Logo selection
-        logoCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const src = card.dataset.src;
-                brandLogoImgs.forEach(img => img.src = src);
-                logoCards.forEach(c => c.classList.remove('active'));
-                card.classList.add('active');
-                localStorage.setItem('morcbt_selected_logo', src);
-            });
-        });
+        // Secondary action: open pre-filled email draft without resetting inputs
+        if (formEmailBtn) {
+            formEmailBtn.addEventListener('click', () => {
+                const data = collectFormData();
+                if (!validateFormData(data)) return;
 
-        // Banner selection
-        bannerCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const src = card.dataset.src;
-                if (heroBannerImg) heroBannerImg.src = src;
-                bannerCards.forEach(c => c.classList.remove('active'));
-                card.classList.add('active');
-                localStorage.setItem('morcbt_selected_banner', src);
+                const clinicEmail = (typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT.contact && SITE_CONTENT.contact.email)
+                    ? SITE_CONTENT.contact.email
+                    : 'mor.hershkovitz.cbt@gmail.com';
+                const emailSubject = encodeURIComponent(`פנייה חדשה מהאתר - ${data.name}`);
+                const emailBody = encodeURIComponent(
+                    `${buildInquiryText(data)}\n\nבברכה,\nפנייה מאתר הקליניקה`
+                );
+                const mailtoUrl = `mailto:${clinicEmail}?subject=${emailSubject}&body=${emailBody}`;
+
+                showFormStatus(
+                    getFormCopy(
+                        'emailStatusMessage',
+                        'נפתחה טיוטת דוא"ל בתוכנת המייל שלך — יש ללחוץ על שליחה כדי להשלים את הפנייה.'
+                    ),
+                    'success'
+                );
+                window.location.href = mailtoUrl;
             });
-        });
+        }
+
+        // Tertiary fallback: copy formatted inquiry details to clipboard
+        if (formCopyBtn) {
+            formCopyBtn.addEventListener('click', async () => {
+                const data = collectFormData();
+                if (!data.name && !data.phone && !data.email && !data.message) {
+                    showFormStatus('אנא מלאו את פרטי הפנייה לפני ההעתקה', 'error');
+                    return;
+                }
+
+                const copied = await copyTextToClipboard(buildInquiryText(data));
+                if (copied) {
+                    showFormStatus(
+                        getFormCopy(
+                            'copySuccessMessage',
+                            'פרטי הפנייה הועתקו — ניתן להדביק ולשלוח למור בוואטסאפ או במייל.'
+                        ),
+                        'success'
+                    );
+                } else {
+                    showFormStatus(
+                        getFormCopy(
+                            'copyErrorMessage',
+                            'לא ניתן היה להעתיק אוטומטית. ניתן לשלוח ישירות בוואטסאפ או במייל.'
+                        ),
+                        'error'
+                    );
+                }
+            });
+        }
     }
 });

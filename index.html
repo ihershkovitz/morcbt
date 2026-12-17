@@ -482,8 +482,8 @@
                     </div>
 
                     <div class="contact-form-card">
-                        <h3 data-content="contactSection.form.title">השאירו פרטים ואחזור אליכם</h3>
-                        <p data-content="contactSection.form.subtitle">מלאו את הפרטים ואשוב אליכם בהקדם לתיאום שיחת היכרות.</p>
+                        <h3 data-content="contactSection.form.title">כתיבת פנייה מהירה לתיאום היכרות</h3>
+                        <p data-content="contactSection.form.subtitle">מלאו את הפרטים ובחרו כיצד נוח לכם לשלוח למור — בוואטסאפ, בטיוטת דוא"ל או בהעתקה.</p>
                         
                         <form id="clinicContactForm">
                             <div class="form-group">
@@ -506,10 +506,25 @@
                                 <textarea id="formChildAge" class="form-control" name="message" placeholder="בכמה מילים: בן/בת כמה הילד/ה ומה האתגר העיקרי שתרצו לפתור?"></textarea>
                             </div>
 
-                            <button type="submit" class="form-submit-btn">
-                                <i class="far fa-paper-plane" style="margin-left: 8px;"></i>
-                                <span data-content="contactSection.form.submitButton">שליחת הפנייה</span>
-                            </button>
+                            <div class="form-actions">
+                                <button type="submit" class="form-submit-btn" id="formWhatsappBtn">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span data-content="contactSection.form.submitButton">שליחה בוואטסאפ עם הפרטים</span>
+                                </button>
+
+                                <div class="form-secondary-actions">
+                                    <button type="button" class="form-secondary-btn" id="formEmailBtn">
+                                        <i class="far fa-envelope" aria-hidden="true"></i>
+                                        <span data-content="contactSection.form.emailButton">פתיחת טיוטת מייל</span>
+                                    </button>
+                                    <button type="button" class="form-secondary-btn" id="formCopyBtn">
+                                        <i class="far fa-copy" aria-hidden="true"></i>
+                                        <span data-content="contactSection.form.copyButton">העתקת פרטי הפנייה</span>
+                                    </button>
+                                </div>
+
+                                <p class="form-helper-note" data-content="contactSection.form.helperNote">הפנייה נשלחת ישירות מכם (בוואטסאפ או במייל) ופרטיכם אינם נשמרים באתר.</p>
+                            </div>
 
                             <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
                         </form>
@@ -569,82 +584,6 @@
             </a>
         </div>
     </aside>
-
-    <!-- Design Preview Switcher Modal & Button -->
-    <button class="preview-switcher-btn" id="previewSwitcherBtn" aria-label="בחירת לוגו ובאנר לתצוגה">
-        <i class="fas fa-palette"></i>
-        <span>בחירת לוגו ובאנר</span>
-    </button>
-
-    <div class="preview-modal-backdrop" id="previewModal">
-        <div class="preview-modal" role="dialog" aria-modal="true">
-            <button class="preview-modal-close" id="closePreviewModal" aria-label="סגירה">
-                <i class="fas fa-times"></i>
-            </button>
-            <h3 style="font-size: 1.3rem; margin-bottom: 6px;">התאמת תצוגה לקליניקה</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
-                לחצו על כל אפשרות כדי להחליף מיד את הלוגו והבאנר באתר ולראות כיצד הם משתלבים בעיצוב.
-            </p>
-
-            <div class="preview-section-title">
-                <i class="fas fa-circle-notch" style="color: var(--primary);"></i>
-                <span>בחירת סגנון לוגו עגול</span>
-            </div>
-            <div class="preview-grid" id="logoOptionsGrid">
-                <div class="preview-option-card active" data-type="logo" data-src="logo/logo_uplift_circular_hebrew.jpg">
-                    <img src="logo/logo_uplift_circular_hebrew.jpg" alt="לוגו עברי עגול נבחר" class="preview-thumb logo-thumb">
-                    <div class="preview-card-title">עברי עגול (הנבחר שלכם)<br><small style="color: var(--text-muted);">כיתוב קרוב לגרפיקה וממורכז</small></div>
-                </div>
-                <div class="preview-option-card" data-type="logo" data-src="logo/logo_uplift_hebrew_circle_badge.png">
-                    <img src="logo/logo_uplift_hebrew_circle_badge.png" alt="חותם עגול שקוף" class="preview-thumb logo-thumb">
-                    <div class="preview-card-title">חותם עגול שקוף (Badge)<br><small style="color: var(--text-muted);">עיגול מושלם ללא רקע מלבני</small></div>
-                </div>
-                <div class="preview-option-card" data-type="logo" data-src="logo/logo_uplift_hebrew_bw_transparent.png">
-                    <img src="logo/logo_uplift_hebrew_bw_transparent.png" alt="שחור לבן שקוף" class="preview-thumb logo-thumb">
-                    <div class="preview-card-title">שחור-לבן (B&W שקוף)<br><small style="color: var(--text-muted);">למסמכים, הדפסות וקבלות</small></div>
-                </div>
-                <div class="preview-option-card" data-type="logo" data-src="logo/logo_uplift_circular_optima.jpg">
-                    <img src="logo/logo_uplift_circular_optima.jpg" alt="לוגו נקי אופטימה" class="preview-thumb logo-thumb">
-                    <div class="preview-card-title">לוגו נקי • Optima<br><small style="color: var(--text-muted);">כיתוב אנגלי קלאסי ומעודן</small></div>
-                </div>
-                <div class="preview-option-card" data-type="logo" data-src="logo/logo_uplift_circular_rubik.jpg">
-                    <img src="logo/logo_uplift_circular_rubik.jpg" alt="לוגו נקי רוביק" class="preview-thumb logo-thumb">
-                    <div class="preview-card-title">לוגו נקי • Rubik<br><small style="color: var(--text-muted);">סאנס מעוגל תואם לאתר</small></div>
-                </div>
-                <div class="preview-option-card" data-type="logo" data-src="logo/logo_rounded_smoothed.jpg">
-                    <img src="logo/logo_rounded_smoothed.jpg" alt="סביון עגול עלים מוחלקים" class="preview-thumb logo-thumb">
-                    <div class="preview-card-title">סביון עגול • עלים מוחלקים<br><small style="color: var(--text-muted);">עלים רכים ללא קוצים</small></div>
-                </div>
-                <div class="preview-option-card" data-type="logo" data-src="logo/logo_hebrew_vector.svg">
-                    <img src="logo/logo_hebrew_vector.svg" alt="וקטור עברי חד" class="preview-thumb logo-thumb">
-                    <div class="preview-card-title">וקטור עברי חד (SVG)<br><small style="color: var(--text-muted);">פונט רוביק גיאומטרי</small></div>
-                </div>
-            </div>
-
-            <div class="preview-section-title">
-                <i class="fas fa-image" style="color: var(--primary);"></i>
-                <span>בחירת תמונת באנר</span>
-            </div>
-            <div class="preview-grid" id="bannerOptionsGrid">
-                <div class="preview-option-card active" data-type="banner" data-src="banner/banner_play_therapy.jpg">
-                    <img src="banner/banner_play_therapy.jpg" alt="חדר משחק ויצירה" class="preview-thumb">
-                    <div class="preview-card-title">חדר משחק ויצירה<br><small style="color: var(--text-muted);">שולחן טיפול ומשחקים</small></div>
-                </div>
-                <div class="preview-option-card" data-type="banner" data-src="banner/banner_illustrated.jpg">
-                    <img src="banner/banner_illustrated.jpg" alt="איור מחבר" class="preview-thumb">
-                    <div class="preview-card-title">איור חם ומחבר<br><small style="color: var(--text-muted);">אמנותי ואמפתי</small></div>
-                </div>
-                <div class="preview-option-card" data-type="banner" data-src="banner/banner_serene_lounge.jpg">
-                    <img src="banner/banner_serene_lounge.jpg" alt="לאונג' מרגיע" class="preview-thumb">
-                    <div class="preview-card-title">לאונג' מרגיע<br><small style="color: var(--text-muted);">ספת בוקלה ועץ זית</small></div>
-                </div>
-                <div class="preview-option-card" data-type="banner" data-src="banner/banner_uplift.jpg">
-                    <img src="banner/banner_uplift.jpg" alt="פינת ייעוץ" class="preview-thumb">
-                    <div class="preview-card-title">פינת ייעוץ קלאסית<br><small style="color: var(--text-muted);">כורסאות טיפול</small></div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <script src="content.js"></script>
     <script src="script.js"></script>
