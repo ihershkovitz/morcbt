@@ -8,10 +8,12 @@
     <title data-content="meta.title">מור הרשקוביץ | פסיכותרפיה קוגניטיבית התנהגותית (CBT) לילדים ונוער</title>
     
     <!-- Open Graph / Social Sharing -->
+    <link rel="canonical" href="https://mor-cbt.com/">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mor-cbt.com/" data-content-meta="meta.ogUrl">
     <meta property="og:title" content="מור הרשקוביץ | טיפול CBT לילדים ונוער" data-content-meta="meta.ogTitle">
     <meta property="og:description" content="מרחב בטוח לצמיחה, חוסן ושינוי. טיפול ממוקד ומותאם אישית לילדים ונוער בגני תקווה." data-content-meta="meta.ogDescription">
-    <meta property="og:image" content="banner/banner_uplift.jpg">
+    <meta property="og:image" content="https://mor-cbt.com/logo/logo_uplift_circular_hebrew.jpg" data-content-meta="meta.ogImage">
     
     <!-- Font Awesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -38,13 +40,14 @@
     </script>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
 
     <!-- Header Navigation -->
     <header class="site-header" id="top">
         <div class="container">
             <div class="header-inner">
                 <a href="#top" class="brand-link" aria-label="דף הבית של מור הרשקוביץ CBT">
-                    <img src="logo/logo_uplift_circular_hebrew.jpg" alt="מור הרשקוביץ - סמל הקליניקה" class="brand-logo-img">
+                    <img src="logo/logo_uplift_circular_hebrew.jpg" alt="מור הרשקוביץ - סמל הקליניקה" class="brand-logo-img" width="52" height="52" decoding="async">
                     <div class="brand-text-wrap">
                         <span class="brand-name" data-content="brand.name">מור הרשקוביץ</span>
                         <span class="brand-tagline" data-content="brand.tagline">CBT לילדים ונוער | ייעוץ חינוכי M.A</span>
@@ -60,54 +63,82 @@
                         <li><a href="#contact" class="nav-link" data-content="nav.contact">יצירת קשר</a></li>
                     </ul>
                     <a href="https://wa.me/972523367127?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A0%D7%99%20%D7%A4%D7%95%D7%A0%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20CBT" target="_blank" rel="noopener noreferrer" class="header-cta-btn" data-content-wa>
-                        <i class="fab fa-whatsapp"></i>
-                        <span data-content="nav.ctaButton">שיחת ייעוץ מהירה</span>
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <span data-content="nav.ctaButton">פנייה בוואטסאפ</span>
                     </a>
                 </nav>
 
-                <button class="mobile-toggle" id="mobileMenuToggle" aria-label="פתיחת תפריט ניווט">
-                    <i class="fas fa-bars"></i>
+                <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="פתיחת תפריט ניווט">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- Hero Section -->
         <section class="hero-section" id="hero">
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-content">
                         <div class="hero-badge">
-                            <i class="fas fa-seedling"></i>
+                            <i class="fas fa-seedling" aria-hidden="true"></i>
                             <span data-content="hero.badge">קליניקה מוסמכת לפסיכותרפיה התנהגותית-קוגניטיבית</span>
                         </div>
                         <h1 class="hero-title" data-content-html="hero.titleHtml">מרחב בטוח <span>לצמיחה, חוסן ושינוי</span> לילדים ונוער</h1>
                         <p class="hero-subtitle" data-content="hero.subtitle">טיפול CBT ממוקד, חווייתי ומותאם אישית המעניק לילדכם כלים מעשיים להתמודדות עם חרדות, אתגרים רגשיים וקשיים חברתיים — בליווי תומך</p>
+                        <ul class="hero-scope-strip" aria-label="מסגרת הטיפול">
+                            <li class="hero-scope-item">
+                                <i class="fas fa-child" aria-hidden="true"></i>
+                                <span data-content="hero.scope.0">גילאי 8–18</span>
+                            </li>
+                            <li class="hero-scope-item">
+                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                <span data-content="hero.scope.1">מפגשים פרונטליים בלבד בגני תקווה</span>
+                            </li>
+                            <li class="hero-scope-item">
+                                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                                <span data-content="hero.scope.2">קליניקה פרטית (ללא הסדר קופ"ח)</span>
+                            </li>
+                        </ul>
                         <div class="hero-cta-group">
                             <a href="https://wa.me/972523367127?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A0%D7%99%20%D7%A4%D7%95%D7%A0%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20CBT" target="_blank" rel="noopener noreferrer" class="btn-primary-wa" data-content-wa>
-                                <i class="fab fa-whatsapp"></i>
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
                                 <span data-content="hero.whatsappButton">פנייה מהירה ב-WhatsApp</span>
                             </a>
                             <a href="tel:+972523367127" class="btn-secondary-phone" data-content-phone>
-                                <i class="fas fa-phone-alt"></i>
+                                <i class="fas fa-phone-alt" aria-hidden="true"></i>
                                 <span data-content="hero.phoneButton">052-336-7127</span>
                             </a>
                         </div>
                     </div>
 
                     <div class="hero-visual">
-                        <div class="hero-banner-frame">
-                            <img src="banner/banner_play_therapy.jpg" alt="קליניקת הטיפול הנעימה והמזמינה של מור הרשקוביץ" class="hero-banner-img">
-                        </div>
-                        <div class="hero-floating-card">
-                            <div class="floating-icon">
-                                <i class="fas fa-heart"></i>
+                        <div class="hero-editorial-panel">
+                            <svg class="hero-editorial-accent" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
+                                <path d="M24 196 C 58 134, 114 90, 194 42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/>
+                                <circle cx="194" cy="42" r="4" fill="currentColor"/>
+                                <circle cx="154" cy="68" r="2.5" fill="currentColor"/>
+                                <circle cx="118" cy="96" r="2" fill="currentColor"/>
+                            </svg>
+                            <div class="hero-emblem-wrap">
+                                <img src="logo/logo_uplift_circular_hebrew.jpg" alt="סמל הקליניקה של מור הרשקוביץ – סביון וציפורים, פסיכותרפיה CBT לילדים ונוער" class="hero-emblem-img" width="184" height="184" fetchpriority="high" decoding="async">
                             </div>
-                            <div>
-                                <div class="floating-text-title" data-content="brand.floatingExperienceTitle">17 שנות ניסיון טיפולי וחינוכי</div>
-                                <div class="floating-text-sub" data-content="brand.floatingExperienceSub">קליניקה בגני תקווה</div>
-                            </div>
+                            <p class="hero-editorial-tag" data-content="hero.editorialTag">הגשר בין החינוך לקליניקה</p>
+                            <dl class="hero-bridge-list">
+                                <div class="hero-bridge-item">
+                                    <dt data-content="hero.editorialItems.0.title">גילאי 8–18</dt>
+                                    <dd data-content="hero.editorialItems.0.desc">טיפול CBT מותאם לגיל — מיסודי ועד תיכון</dd>
+                                </div>
+                                <div class="hero-bridge-item">
+                                    <dt data-content="hero.editorialItems.1.title">17 שנות ניסיון משולב</dt>
+                                    <dd data-content="hero.editorialItems.1.desc">ייעוץ חינוכי M.A, פסג"ה רמת-גן ו-CBT מוסמך איט"ה</dd>
+                                </div>
+                                <div class="hero-bridge-item">
+                                    <dt data-content="hero.editorialItems.2.title">הורים שותפים לתהליך</dt>
+                                    <dd data-content="hero.editorialItems.2.desc">אינטייק הורים והדרכה שוטפת כל 4–5 מפגשים</dd>
+                                </div>
+                            </dl>
                         </div>
                     </div>
                 </div>
@@ -120,7 +151,7 @@
                 <div class="trust-grid">
                     <div class="trust-item">
                         <div class="trust-icon-box">
-                            <i class="fas fa-graduation-cap"></i>
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                         </div>
                         <div>
                             <div class="trust-label" data-content="trustRibbon.0.title">תואר שני M.A</div>
@@ -130,7 +161,7 @@
 
                     <div class="trust-item">
                         <div class="trust-icon-box">
-                            <i class="fas fa-certificate"></i>
+                            <i class="fas fa-certificate" aria-hidden="true"></i>
                         </div>
                         <div>
                             <div class="trust-label" data-content="trustRibbon.1.title">הסמכה מקיפה ב-CBT</div>
@@ -140,7 +171,7 @@
 
                     <div class="trust-item">
                         <div class="trust-icon-box">
-                            <i class="fas fa-award"></i>
+                            <i class="fas fa-award" aria-hidden="true"></i>
                         </div>
                         <div>
                             <div class="trust-label" data-content="trustRibbon.2.title">חברה מוסמכת באיט"ה</div>
@@ -150,7 +181,7 @@
 
                     <div class="trust-item">
                         <div class="trust-icon-box">
-                            <i class="fas fa-user-check"></i>
+                            <i class="fas fa-user-check" aria-hidden="true"></i>
                         </div>
                         <div>
                             <div class="trust-label" data-content="trustRibbon.3.title">17 שנות ניסיון</div>
@@ -173,7 +204,7 @@
                 <div class="specialties-grid">
                     <div class="specialty-card">
                         <div class="specialty-icon-wrap">
-                            <i class="fas fa-cloud-sun"></i>
+                            <i class="fas fa-cloud-sun" aria-hidden="true"></i>
                         </div>
                         <h3 class="specialty-card-title" data-content="specialtiesSection.items.0.title">טיפול בחרדות ופחדים</h3>
                         <p class="specialty-card-desc" data-content="specialtiesSection.items.0.desc">התמודדות עם חרדת פרידה, פחד מחושך, חרדה חברתית, דאגנות יתר וחרדת בחינות. שילוב טכניקות הרגעה וחשיפה מבוקרת.</p>
@@ -186,7 +217,7 @@
 
                     <div class="specialty-card">
                         <div class="specialty-icon-wrap">
-                            <i class="fas fa-users"></i>
+                            <i class="fas fa-users" aria-hidden="true"></i>
                         </div>
                         <h3 class="specialty-card-title" data-content="specialtiesSection.items.1.title">פיתוח מיומנויות חברתיות</h3>
                         <p class="specialty-card-desc" data-content="specialtiesSection.items.1.desc">הקניית כלים ליצירת קשרים חברתיים, הבנת שפת גוף וסיטואציות בין-אישיות, פתרון קונפליקטים, השתלבות בקבוצת השווים והפחתת בדידות.</p>
@@ -199,7 +230,7 @@
 
                     <div class="specialty-card">
                         <div class="specialty-icon-wrap">
-                            <i class="fas fa-heart"></i>
+                            <i class="fas fa-heart" aria-hidden="true"></i>
                         </div>
                         <h3 class="specialty-card-title" data-content="specialtiesSection.items.2.title">חיזוק דימוי וערך עצמי</h3>
                         <p class="specialty-card-desc" data-content="specialtiesSection.items.2.desc">זיהוי מחשבות ביקורתיות ("אני לא מסוגל", "אני פחות טוב"), חיזוק תחושת המסוגלות, בניית דימוי גוף חיובי ופיתוח ביטחון פנימי אמיתי.</p>
@@ -212,7 +243,7 @@
 
                     <div class="specialty-card">
                         <div class="specialty-icon-wrap">
-                            <i class="fas fa-balance-scale"></i>
+                            <i class="fas fa-balance-scale" aria-hidden="true"></i>
                         </div>
                         <h3 class="specialty-card-title" data-content="specialtiesSection.items.3.title">ויסות רגשי וחושי</h3>
                         <p class="specialty-card-desc" data-content="specialtiesSection.items.3.desc">מתן כלים פרקטיים לניהול כעסים, התפרצויות ותסכול, זיהוי סימנים גופניים מקדימים, הרגעת מערכת העצבים והתמודדות עם רגישויות סביבתיות.</p>
@@ -225,7 +256,7 @@
 
                     <div class="specialty-card">
                         <div class="specialty-icon-wrap">
-                            <i class="fas fa-puzzle-piece"></i>
+                            <i class="fas fa-puzzle-piece" aria-hidden="true"></i>
                         </div>
                         <h3 class="specialty-card-title" data-content="specialtiesSection.items.4.title">קשיי קשב וריכוז</h3>
                         <p class="specialty-card-desc" data-content="specialtiesSection.items.4.desc">אסטרטגיות ממוקדות לילדים עם ADHD: שיפור התארגנות, ניהול זמן, התמודדות עם דחיינות וחיזוק המוטיבציה בשילוב הדרכת הורים מעשית.</p>
@@ -236,9 +267,9 @@
                         </div>
                     </div>
 
-                    <div class="specialty-card" style="background: var(--sage-light); border-color: var(--sage-border);">
-                        <div class="specialty-icon-wrap" style="background: var(--sage); color: #fff;">
-                            <i class="fas fa-home"></i>
+                    <div class="specialty-card specialty-card--featured">
+                        <div class="specialty-icon-wrap">
+                            <i class="fas fa-home" aria-hidden="true"></i>
                         </div>
                         <h3 class="specialty-card-title" data-content="specialtiesSection.items.5.title">הדרכת הורים מלווה</h3>
                         <p class="specialty-card-desc" data-content="specialtiesSection.items.5.desc">ההורים הם השותפים החשובים ביותר להצלחת הטיפול. בכל תהליך משולבים מפגשי הדרכה המעניקים להורים כלים עקביים להמשך תרגול ותמיכה בבית.</p>
@@ -263,21 +294,21 @@
 
                         <div class="approach-features">
                             <div class="feature-row">
-                                <div class="feature-check"><i class="fas fa-check"></i></div>
+                                <div class="feature-check"><i class="fas fa-check" aria-hidden="true"></i></div>
                                 <div>
                                     <div class="feature-title" data-content="approachSection.features.0.title">ממוקד מטרה ותוצאות</div>
                                     <div class="feature-desc" data-content="approachSection.features.0.desc">מגדירים יחד יעדים ברורים ומדידים כבר בתחילת התהליך.</div>
                                 </div>
                             </div>
                             <div class="feature-row">
-                                <div class="feature-check"><i class="fas fa-check"></i></div>
+                                <div class="feature-check"><i class="fas fa-check" aria-hidden="true"></i></div>
                                 <div>
                                     <div class="feature-title" data-content="approachSection.features.1.title">ארגז כלים לכל החיים</div>
                                     <div class="feature-desc" data-content="approachSection.features.1.desc">הילד לומד להכיר את דפוסי החשיבה שלו ולפתח עצמאות רגשית.</div>
                                 </div>
                             </div>
                             <div class="feature-row">
-                                <div class="feature-check"><i class="fas fa-check"></i></div>
+                                <div class="feature-check"><i class="fas fa-check" aria-hidden="true"></i></div>
                                 <div>
                                     <div class="feature-title" data-content="approachSection.features.2.title">סביבה חמה ובטוחה</div>
                                     <div class="feature-desc" data-content="approachSection.features.2.desc">הקשבה בגובה העיניים ללא שיפוטיות, באווירה נעימה ומקבלת.</div>
@@ -290,7 +321,7 @@
                         <div class="process-card">
                             <div class="process-num">1</div>
                             <div class="process-content">
-                                <h4 data-content="approachSection.timeline.0.title">שיחת היכרות טלפונית ראשונית</h4>
+                                <h3 data-content="approachSection.timeline.0.title">שיחת היכרות טלפונית ראשונית</h3>
                                 <p data-content="approachSection.timeline.0.desc">שיחה קצרה ובלתי מחייבת להבנת הקושי ובחינת התאמת הטיפול לצרכי הילד והמשפחה.</p>
                             </div>
                         </div>
@@ -298,7 +329,7 @@
                         <div class="process-card">
                             <div class="process-num">2</div>
                             <div class="process-content">
-                                <h4 data-content="approachSection.timeline.1.title">פגישת אינטייק מעמיקה עם ההורים</h4>
+                                <h3 data-content="approachSection.timeline.1.title">פגישת אינטייק מעמיקה עם ההורים</h3>
                                 <p data-content="approachSection.timeline.1.desc">מיפוי הרקע ההתפתחותי, הסביבה המשפחתית והחינוכית, והגדרת יעדים טיפוליים ברורים.</p>
                             </div>
                         </div>
@@ -306,7 +337,7 @@
                         <div class="process-card">
                             <div class="process-num">3</div>
                             <div class="process-content">
-                                <h4 data-content="approachSection.timeline.2.title">מפגשים אישיים עם הילד/ה</h4>
+                                <h3 data-content="approachSection.timeline.2.title">מפגשים אישיים עם הילד/ה</h3>
                                 <p data-content="approachSection.timeline.2.desc">מפגשים שבועיים חווייתיים המשלבים שיח, משחקים, לימוד טכניקות ויסות ותרגול מותאם.</p>
                             </div>
                         </div>
@@ -314,7 +345,7 @@
                         <div class="process-card">
                             <div class="process-num">4</div>
                             <div class="process-content">
-                                <h4 data-content="approachSection.timeline.3.title">מפגשי ליווי והדרכת הורים שוטפים</h4>
+                                <h3 data-content="approachSection.timeline.3.title">מפגשי ליווי והדרכת הורים שוטפים</h3>
                                 <p data-content="approachSection.timeline.3.desc">עדכון בהתקדמות, יישום הכלים בשגרת הבית והטמעת שינוי ארוך טווח.</p>
                             </div>
                         </div>
@@ -329,7 +360,7 @@
                 <div class="about-grid">
                     <div class="about-image-card">
                         <div class="about-logo-frame">
-                            <img src="logo/logo_uplift_circular_hebrew.jpg" alt="מור הרשקוביץ - קליניקה לטיפול CBT לילדים ונוער">
+                            <img src="logo/logo_uplift_circular_hebrew.jpg" alt="מור הרשקוביץ - קליניקה לטיפול CBT לילדים ונוער" width="320" height="320" loading="lazy" decoding="async">
                         </div>
                     </div>
 
@@ -338,25 +369,25 @@
                         <h2 data-content="aboutSection.name">מור הרשקוביץ</h2>
                         <h3 data-content="aboutSection.title">יועצת חינוכית M.A ופסיכותרפיסטית CBT לילדים ונוער</h3>
                         <p data-content="aboutSection.paragraph1">אני בעלת תואר שני (M.A) בייעוץ חינוכי מאוניברסיטת תל אביב ופסיכותרפיסטית קוגניטיבית התנהגותית לילדים ונוער, בוגרת התוכנית הישראלית לטיפול התנהגותי קוגניטיבי בחסות אוניברסיטת בר אילן ואיט"ה.</p>
-                        <p data-content="aboutSection.paragraph2">לאורך 17 שנות עבודתי במערכות החינוך ובקליניקה, ליוויתי מאות ילדים, בני נוער ומשפחות ברגעים מאתגרים. בנוסף לעבודתי הטיפולית, אני מובילת תחום רגשי חברתי, מנחת מורים מובילים במסגרת מרכז פסג"ה רמת-גן</p>
+                        <p data-content="aboutSection.paragraph2">לאורך 17 שנות עבודתי במערכות החינוך ובקליניקה, ליוויתי מאות ילדים, בני נוער ומשפחות ברגעים מאתגרים. בנוסף לעבודתי הטיפולית, אני מובילת תחום רגשי חברתי, מנחת מורים מובילים במסגרת מרכז פסג"ה רמת-גן.</p>
                         <p data-content="aboutSection.paragraph3">אני מאמינה בכל ליבי שכל ילד וילדה ראויים למרחב שבו ירגישו מובנים, בטוחים ומסוגלים. השילוב בין ידע אקדמי מוצק לבין גישה חמה, אמפתית ופרקטית מאפשר לייצר שינוי אמיתי ומתמשך באיכות החיים של הילד ושל המשפחה כולה.</p>
 
                         <div class="credentials-list">
                             <div class="credential-item">
-                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
                                 <span data-content="aboutSection.credentials.0">תואר שני (M.A) בייעוץ חינוכי – אוניברסיטת תל אביב</span>
                             </div>
                             <div class="credential-item">
-                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
                                 <span data-content="aboutSection.credentials.1">בוגרת התוכנית לטיפול התנהגותי קוגניטיבי – אוניברסיטת בר אילן</span>
                             </div>
                             <div class="credential-item">
-                                <i class="fas fa-check-circle"></i>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
                                 <span data-content="aboutSection.credentials.2">חברה מוסמכת באגודה הישראלית לטיפול התנהגותי קוגניטיבי (איט"ה)</span>
                             </div>
                             <div class="credential-item">
-                                <i class="fas fa-check-circle"></i>
-                                <span data-content="aboutSection.credentials.3">מנחת מהלך "השקפה" במרכז לפיתוח סגל הוראה</span>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <span data-content="aboutSection.credentials.3">מובילת תחום רגשי-חברתי ומנחת מורים מובילים במרכז פסג"ה רמת-גן</span>
                             </div>
                         </div>
                     </div>
@@ -375,52 +406,86 @@
 
                 <div class="faq-list">
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span data-content="faqSection.items.0.q">מה ההבדל בין טיפול CBT לטיפול רגשי מסורתי?</span>
-                            <i class="fas fa-chevron-down faq-chevron"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-content="faqSection.items.0.a">בעוד שטיפול רגשי מסורתי מתמקד לעתים קרובות בעיבוד ממושך של העבר ורגשות כלליים, CBT מתמקד בהווה ובפתרון בעיות מעשי. הטיפול מובנה ומקנה כלים אקטיביים ותרגולים שהילד יכול לקחת איתו ליומיום בבית ובבית הספר.</p>
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">
+                                <span data-content="faqSection.items.0.q">מה ההבדל בין טיפול CBT לטיפול רגשי מסורתי?</span>
+                                <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" hidden>
+                            <div class="faq-answer-inner">
+                                <p data-content="faqSection.items.0.a">בעוד שטיפול רגשי מסורתי מתמקד לעתים קרובות בעיבוד ממושך של העבר ורגשות כלליים, CBT מתמקד בהווה ובפתרון בעיות מעשי. הטיפול מובנה ומקנה כלים אקטיביים ותרגולים שהילד יכול לקחת איתו ליומיום בבית ובבית הספר.</p>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span data-content="faqSection.items.1.q">מאיזה גיל מתאים טיפול CBT?</span>
-                            <i class="fas fa-chevron-down faq-chevron"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-content="faqSection.items.1.a">טיפול CBT מתאים מגילאי בית ספר יסודי (החל מגיל 8) ועד גילאי הנוער והתיכון. בגילאים הצעירים יותר הטיפול משלב המון משחק, יצירה ותרגול חווייתי לצד מעורבות רחבה יותר של ההורים.</p>
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
+                                <span data-content="faqSection.items.1.q">מאיזה גיל מתאים טיפול CBT?</span>
+                                <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" hidden>
+                            <div class="faq-answer-inner">
+                                <p data-content="faqSection.items.1.a">טיפול CBT מתאים מגילאי בית ספר יסודי (החל מגיל 8) ועד גילאי הנוער והתיכון. בגילאים הצעירים יותר הטיפול משלב המון משחק, יצירה ותרגול חווייתי לצד מעורבות רחבה יותר של ההורים.</p>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span data-content="faqSection.items.2.q">כמה זמן נמשך תהליך טיפולי ממוצע?</span>
-                            <i class="fas fa-chevron-down faq-chevron"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-content="faqSection.items.2.a">CBT נחשב לטיפול קצר מועד וממוקד. תהליך ממוצע נע לרוב בין 12 ל-20 מפגשים שבועיים, תלוי במורכבות הקושי וקצב ההתקדמות של הילד. לאורך כל הדרך נבחנת ההתקדמות לעבר היעדים שהוגדרו.</p>
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
+                                <span data-content="faqSection.items.2.q">כמה זמן נמשך תהליך טיפולי ממוצע?</span>
+                                <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" hidden>
+                            <div class="faq-answer-inner">
+                                <p data-content="faqSection.items.2.a">CBT נחשב לטיפול קצר מועד וממוקד. תהליך ממוצע נע לרוב בין 12 ל-20 מפגשים שבועיים, תלוי במורכבות הקושי וקצב ההתקדמות של הילד. לאורך כל הדרך נבחנת ההתקדמות לעבר היעדים שהוגדרו.</p>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span data-content="faqSection.items.3.q">האם ההורים נוכחים בתוך המפגשים?</span>
-                            <i class="fas fa-chevron-down faq-chevron"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-content="faqSection.items.3.a">הפגישה הראשונה (אינטייק) מתקיימת עם ההורים בלבד. לאחר מכן, המפגשים השוטפים הם לרוב פרטניים עם הילד. בנוסף, מתקיימים מפגשי הדרכת הורים ייעודיים כל 4–5 מפגשים.</p>
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
+                                <span data-content="faqSection.items.3.q">האם ההורים נוכחים בתוך המפגשים?</span>
+                                <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" hidden>
+                            <div class="faq-answer-inner">
+                                <p data-content="faqSection.items.3.a">הפגישה הראשונה (אינטייק) מתקיימת עם ההורים בלבד. לאחר מכן, המפגשים השוטפים הם לרוב פרטניים עם הילד. בנוסף, מתקיימים מפגשי הדרכת הורים ייעודיים כל 4–5 מפגשים.</p>
+                            </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span data-content="faqSection.items.4.q">איך יודעים אם הילד זקוק לטיפול?</span>
-                            <i class="fas fa-chevron-down faq-chevron"></i>
-                        </button>
-                        <div class="faq-answer">
-                            <p data-content="faqSection.items.4.a">כאשר מבחינים בשינוי התנהגותי, הימנעויות ממצבים חברתיים או לימודיים, תלונות חוזרות על כאבי בטן/ראש לקראת פרידה או בית ספר, התפרצויות זעם תכופות או עצבות מתמשכת — כדאי לתאם שיחת התייעצות ראשונית לבדיקת המצב.</p>
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5">
+                                <span data-content="faqSection.items.4.q">איך יודעים אם הילד זקוק לטיפול?</span>
+                                <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" hidden>
+                            <div class="faq-answer-inner">
+                                <p data-content="faqSection.items.4.a">כאשר מבחינים בשינוי התנהגותי, הימנעויות ממצבים חברתיים או לימודיים, תלונות חוזרות על כאבי בטן/ראש לקראת פרידה או בית ספר, התפרצויות זעם תכופות או עצבות מתמשכת — כדאי לתאם שיחת התייעצות ראשונית לבדיקת המצב.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6">
+                                <span data-content="faqSection.items.5.q">האם הקליניקה עובדת עם קופות החולים והאם ניתן לקיים מפגשים בזום?</span>
+                                <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" hidden>
+                            <div class="faq-answer-inner">
+                                <p data-content="faqSection.items.5.a">הקליניקה פועלת באופן פרטי בלבד, ללא הסדר עם קופות החולים. כל המפגשים מתקיימים פרונטלית בקליניקה בגני תקווה (ללא מפגשים מקוונים בזום), כדי לאפשר עבודה חווייתית, קשר ישיר ומרחב טיפולי בטוח ומותאם לילדים ונוער.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -441,64 +506,72 @@
                         <div class="contact-channels">
                             <a href="https://wa.me/972523367127?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A0%D7%99%20%D7%A4%D7%95%D7%A0%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20CBT" target="_blank" rel="noopener noreferrer" class="contact-channel-item" data-content-wa>
                                 <div class="channel-icon wa">
-                                    <i class="fab fa-whatsapp"></i>
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
                                 </div>
                                 <div class="channel-details">
-                                    <h4 data-content="contactSection.channels.whatsappTitle">הודעת WhatsApp מהירה</h4>
+                                    <h3 data-content="contactSection.channels.whatsappTitle">הודעת WhatsApp מהירה</h3>
                                     <p data-content="contactSection.channels.whatsappSub">לחצו למעבר לצ'אט ישיר ונוח</p>
                                 </div>
                             </a>
 
                             <a href="tel:+972523367127" class="contact-channel-item" data-content-phone>
                                 <div class="channel-icon phone">
-                                    <i class="fas fa-phone-alt"></i>
+                                    <i class="fas fa-phone-alt" aria-hidden="true"></i>
                                 </div>
                                 <div class="channel-details">
-                                    <h4 data-content="contactSection.channels.phoneTitle">שיחת טלפון</h4>
+                                    <h3 data-content="contactSection.channels.phoneTitle">שיחת טלפון</h3>
                                     <p data-content="contact.phone">052-336-7127</p>
                                 </div>
                             </a>
 
                             <a href="mailto:mor.hershkovitz.cbt@gmail.com" class="contact-channel-item" data-content-email>
                                 <div class="channel-icon email">
-                                    <i class="far fa-envelope"></i>
+                                    <i class="far fa-envelope" aria-hidden="true"></i>
                                 </div>
                                 <div class="channel-details">
-                                    <h4 data-content="contactSection.channels.emailTitle">דואר אלקטרוני</h4>
+                                    <h3 data-content="contactSection.channels.emailTitle">דואר אלקטרוני</h3>
                                     <p data-content="contact.email">mor.hershkovitz.cbt@gmail.com</p>
                                 </div>
                             </a>
 
                             <div class="contact-channel-item">
                                 <div class="channel-icon loc">
-                                    <i class="fas fa-map-marker-alt"></i>
+                                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                                 </div>
                                 <div class="channel-details">
-                                    <h4 data-content="contactSection.channels.locationTitle">מיקום הקליניקה</h4>
+                                    <h3 data-content="contactSection.channels.locationTitle">מיקום הקליניקה</h3>
                                     <p data-content="contact.locationFull">דרך הים, גני תקווה (סמוך לקריית אונו, פ"ת ורמת גן)</p>
                                 </div>
                             </div>
                         </div>
+
+                        <p class="contact-scope-note">
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                            <span data-content="contactSection.scopeNote">הקליניקה פרטית (ללא הסדר קופות חולים), מיועדת לגילאי 8–18, והמפגשים מתקיימים פרונטלית בלבד בגני תקווה (ללא מפגשי זום).</span>
+                        </p>
                     </div>
 
                     <div class="contact-form-card">
                         <h3 data-content="contactSection.form.title">השאירו פרטים ואחזור אליכם</h3>
                         <p data-content="contactSection.form.subtitle">מלאו את הפרטים ואשוב אליכם בהקדם לתיאום שיחת היכרות.</p>
                         
-                        <form id="clinicContactForm">
+                        <form id="clinicContactForm" novalidate>
                             <div class="form-group">
                                 <label for="formName" class="form-label" data-content="contactSection.form.nameLabel">שם מלא *</label>
-                                <input type="text" id="formName" class="form-control" name="name" required placeholder="לדוגמה: יעל כהן">
+                                <input type="text" id="formName" class="form-control" name="name" required autocomplete="name" enterkeyhint="next" placeholder="לדוגמה: יעל כהן">
+                                <p class="field-error" id="formNameError" hidden></p>
                             </div>
 
                             <div class="form-group">
                                 <label for="formPhone" class="form-label" data-content="contactSection.form.phoneLabel">טלפון לחזרה *</label>
-                                <input type="tel" id="formPhone" class="form-control" name="phone" required placeholder="050-0000000">
+                                <input type="tel" id="formPhone" class="form-control" name="phone" required autocomplete="tel" inputmode="tel" dir="ltr" enterkeyhint="next" placeholder="050-0000000">
+                                <p class="field-error" id="formPhoneError" hidden></p>
                             </div>
 
                             <div class="form-group">
                                 <label for="formEmail" class="form-label" data-content="contactSection.form.emailLabel">דוא"ל</label>
-                                <input type="email" id="formEmail" class="form-control" name="email" placeholder="name@example.com">
+                                <input type="email" id="formEmail" class="form-control" name="email" autocomplete="email" inputmode="email" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="name@example.com">
+                                <p class="field-error" id="formEmailError" hidden></p>
                             </div>
 
                             <div class="form-group">
@@ -507,7 +580,7 @@
                             </div>
 
                             <button type="submit" class="form-submit-btn">
-                                <i class="far fa-paper-plane" style="margin-left: 8px;"></i>
+                                <i class="far fa-paper-plane" aria-hidden="true"></i>
                                 <span data-content="contactSection.form.submitButton">שליחת הפנייה</span>
                             </button>
 
@@ -524,12 +597,12 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h4 data-content="footer.brandTitle">מור הרשקוביץ | קליניקת CBT</h4>
+                    <h2 data-content="footer.brandTitle">מור הרשקוביץ | קליניקת CBT</h2>
                     <p data-content="footer.brandDescription">פסיכותרפיה קוגניטיבית התנהגותית לילדים ונוער, ייעוץ חינוכי M.A והדרכת הורים. מרחב בטוח ומעצים לצמיחה וחיזוק החוסן האישי בגני תקווה ובקעת אונו.</p>
                 </div>
 
                 <div class="footer-links">
-                    <h5 data-content="footer.quickNavTitle">ניווט מהיר</h5>
+                    <h3 data-content="footer.quickNavTitle">ניווט מהיר</h3>
                     <ul class="footer-nav">
                         <li><a href="#specialties" data-content="nav.specialties">תחומי התמחות</a></li>
                         <li><a href="#approach" data-content="nav.approach">הגישה הטיפולית</a></li>
@@ -540,18 +613,18 @@
                 </div>
 
                 <div class="footer-contact">
-                    <h5 data-content="footer.contactInfoTitle">פרטי התקשרות</h5>
-                    <ul class="footer-nav">
-                        <li><i class="fas fa-phone-alt" style="margin-left: 6px;"></i> <span data-content="contact.phone">052-336-7127</span></li>
-                        <li><i class="fab fa-whatsapp" style="margin-left: 6px;"></i> הודעה ישירה</li>
-                        <li><i class="fas fa-map-marker-alt" style="margin-left: 6px;"></i> <span data-content="contact.locationShort">דרך הים, גני תקווה</span></li>
-                        <li><i class="far fa-envelope" style="margin-left: 6px;"></i> <span data-content="contact.email">mor.hershkovitz.cbt@gmail.com</span></li>
+                    <h3 data-content="footer.contactInfoTitle">פרטי התקשרות</h3>
+                    <ul class="footer-nav footer-contact-list">
+                        <li><a href="tel:+972523367127" data-content-phone><i class="fas fa-phone-alt" aria-hidden="true"></i><span data-content="contact.phone">052-336-7127</span></a></li>
+                        <li><a href="https://wa.me/972523367127?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A0%D7%99%20%D7%A4%D7%95%D7%A0%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20CBT" target="_blank" rel="noopener noreferrer" data-content-wa><i class="fab fa-whatsapp" aria-hidden="true"></i><span data-content="footer.whatsappLinkText">הודעה ישירה בוואטסאפ</span></a></li>
+                        <li><a href="https://www.google.com/maps/search/?api=1&query=%D7%93%D7%A8%D7%9A+%D7%94%D7%99%D7%9D%2C+%D7%92%D7%A0%D7%99+%D7%AA%D7%A7%D7%95%D7%95%D7%94" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span data-content="contact.locationShort">דרך הים, גני תקווה</span></a></li>
+                        <li><a href="mailto:mor.hershkovitz.cbt@gmail.com" data-content-email><i class="far fa-envelope" aria-hidden="true"></i><span data-content="contact.email">mor.hershkovitz.cbt@gmail.com</span></a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p data-content="footer.copyright">© כל הזכויות שמורות למור הרשקוביץ – פסיכותרפיה CBT לילדים ונוער. תכנון ועיצוב מחדש.</p>
+                <p data-content="footer.copyright">© כל הזכויות שמורות למור הרשקוביץ – פסיכותרפיה CBT לילדים ונוער.</p>
             </div>
         </div>
     </footer>
@@ -560,12 +633,12 @@
     <aside class="mobile-action-bar" aria-label="יצירת קשר מהירה">
         <div class="mobile-action-inner">
             <a href="https://wa.me/972523367127?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%95%D7%A8%2C%20%D7%90%D7%A0%D7%99%20%D7%A4%D7%95%D7%A0%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20CBT" target="_blank" rel="noopener noreferrer" class="mobile-bar-btn wa" data-content-wa>
-                <i class="fab fa-whatsapp"></i>
-                <span data-content="mobileBar.whatsappText">פנייה ב-WhatsApp</span>
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                <span data-content="mobileBar.whatsappText">וואטסאפ</span>
             </a>
             <a href="tel:+972523367127" class="mobile-bar-btn call" data-content-phone>
-                <i class="fas fa-phone-alt"></i>
-                <span data-content="mobileBar.phoneText">חיוג טלפוני</span>
+                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                <span data-content="mobileBar.phoneText">חיוג ישיר</span>
             </a>
         </div>
     </aside>

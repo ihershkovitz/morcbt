@@ -89,24 +89,62 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.getElementById('mobileMenuToggle');
     const mainNav = document.getElementById('mainNav');
     const navLinks = document.querySelectorAll('.nav-link');
+    const headerCtaBtn = mainNav ? mainNav.querySelector('.header-cta-btn') : null;
+
+    function openMobileMenu() {
+        if (!mobileToggle || !mainNav) return;
+        mainNav.classList.add('open');
+        mobileToggle.setAttribute('aria-expanded', 'true');
+        mobileToggle.setAttribute('aria-label', 'סגירת תפריט ניווט');
+        mobileToggle.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+    }
+
+    function closeMobileMenu({ returnFocus = false } = {}) {
+        if (!mobileToggle || !mainNav || !mainNav.classList.contains('open')) return;
+        mainNav.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.setAttribute('aria-label', 'פתיחת תפריט ניווט');
+        mobileToggle.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+        if (returnFocus) {
+            mobileToggle.focus();
+        }
+    }
 
     if (mobileToggle && mainNav) {
         mobileToggle.addEventListener('click', () => {
-            const isOpen = mainNav.classList.toggle('open');
-            mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            mobileToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            if (mainNav.classList.contains('open')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
         });
 
-        // Close mobile menu when clicking any nav link
+        // Close mobile menu when clicking any nav link or header CTA
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (mainNav.classList.contains('open')) {
-                    mainNav.classList.remove('open');
-                    mobileToggle.setAttribute('aria-expanded', 'false');
-                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
-                }
-            });
+            link.addEventListener('click', () => closeMobileMenu());
         });
+        if (headerCtaBtn) {
+            headerCtaBtn.addEventListener('click', () => closeMobileMenu());
+        }
+
+        // Close mobile menu on Escape or outside click
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+                closeMobileMenu({ returnFocus: true });
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && !mobileToggle.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 960 && mainNav.classList.contains('open')) {
+                closeMobileMenu();
+            }
+        }, { passive: true });
     }
 
     // 2. Active Navigation Link on Scroll (ScrollSpy)
@@ -133,8 +171,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', updateActiveNavLink, { passive: true });
 
-    // 3. FAQ Accordion Interaction
+    // 3. FAQ Accordion Interaction (uncapped Grid animation + hidden state)
     const faqItems = document.querySelectorAll('.faq-item');
+
+    function openFaqItem(item) {
+        const button = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        if (!button || !answer) return;
+
+        answer.hidden = false;
+        // Force reflow so transition from 0fr -> 1fr runs smoothly after un-hiding
+        void answer.offsetHeight;
+        item.classList.add('active');
+        button.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeFaqItem(item) {
+        const button = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        if (!button || !answer) return;
+
+        item.classList.remove('active');
+        button.setAttribute('aria-expanded', 'false');
+
+        const finishHide = () => {
+            if (!item.classList.contains('active')) {
+                answer.hidden = true;
+            }
+        };
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            finishHide();
+            return;
+        }
+
+        const onTransitionEnd = (e) => {
+            if (e.target === answer && e.propertyName === 'grid-template-rows') {
+                answer.removeEventListener('transitionend', onTransitionEnd);
+                finishHide();
+            }
+        };
+
+        answer.addEventListener('transitionend', onTransitionEnd);
+        setTimeout(() => {
+            answer.removeEventListener('transitionend', onTransitionEnd);
+            finishHide();
+        }, 350);
+    }
 
     faqItems.forEach(item => {
         const button = item.querySelector('.faq-question');
@@ -146,18 +229,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Close other open accordion items for clean single-focus UX
                 faqItems.forEach(otherItem => {
                     if (otherItem !== item && otherItem.classList.contains('active')) {
-                        otherItem.classList.remove('active');
-                        otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                        closeFaqItem(otherItem);
                     }
                 });
 
-                // Toggle current item
                 if (isActive) {
-                    item.classList.remove('active');
-                    button.setAttribute('aria-expanded', 'false');
+                    closeFaqItem(item);
                 } else {
-                    item.classList.add('active');
-                    button.setAttribute('aria-expanded', 'true');
+                    openFaqItem(item);
                 }
             });
         }
@@ -166,38 +245,119 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Contact Form Validation & Submission
     const contactForm = document.getElementById('clinicContactForm');
     const formStatus = document.getElementById('formStatus');
+    const formNameInput = document.getElementById('formName');
+    const formPhoneInput = document.getElementById('formPhone');
+    const formEmailInput = document.getElementById('formEmail');
+    const formNameError = document.getElementById('formNameError');
+    const formPhoneError = document.getElementById('formPhoneError');
+    const formEmailError = document.getElementById('formEmailError');
+
+    function normalizeIsraeliPhone(rawPhone) {
+        let cleaned = rawPhone.replace(/[\s\-\(\)\.\u200e\u200f\u202a-\u202e]/g, '');
+        if (cleaned.startsWith('+972')) {
+            cleaned = cleaned.slice(4);
+            cleaned = cleaned.startsWith('0') ? cleaned : `0${cleaned}`;
+        } else if (cleaned.startsWith('00972')) {
+            cleaned = cleaned.slice(5);
+            cleaned = cleaned.startsWith('0') ? cleaned : `0${cleaned}`;
+        } else if (cleaned.startsWith('972')) {
+            cleaned = cleaned.slice(3);
+            cleaned = cleaned.startsWith('0') ? cleaned : `0${cleaned}`;
+        }
+        return cleaned;
+    }
+
+    function setFieldError(input, errorEl, message) {
+        if (!input || !errorEl) return;
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', errorEl.id);
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+    }
+
+    function clearFieldError(input, errorEl) {
+        if (!input || !errorEl) return;
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+    }
+
+    function clearAllFieldErrors() {
+        clearFieldError(formNameInput, formNameError);
+        clearFieldError(formPhoneInput, formPhoneError);
+        clearFieldError(formEmailInput, formEmailError);
+    }
+
+    function validateContactForm() {
+        clearAllFieldErrors();
+
+        const name = formNameInput ? formNameInput.value.trim() : '';
+        const phone = formPhoneInput ? formPhoneInput.value.trim() : '';
+        const email = formEmailInput ? formEmailInput.value.trim() : '';
+
+        let firstInvalid = null;
+
+        if (!name || name.length < 2) {
+            setFieldError(formNameInput, formNameError, 'אנא הזינו שם מלא (לפחות 2 תווים)');
+            firstInvalid = firstInvalid || formNameInput;
+        }
+
+        const normalizedPhone = normalizeIsraeliPhone(phone);
+        const phoneRegex = /^0(5\d|7\d|[23489])\d{7}$/;
+        if (!phoneRegex.test(normalizedPhone)) {
+            setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 052-3367127 או ‎+972 52-336-7127)');
+            firstInvalid = firstInvalid || formPhoneInput;
+        }
+
+        if (email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                setFieldError(formEmailInput, formEmailError, 'אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק');
+                firstInvalid = firstInvalid || formEmailInput;
+            }
+        }
+
+        if (firstInvalid) {
+            showFormStatus('אנא תקנו את השדות המסומנים לפני השליחה', 'error');
+            firstInvalid.focus();
+            return false;
+        }
+
+        if (formStatus.classList.contains('error')) {
+            formStatus.textContent = '';
+            formStatus.className = 'form-status';
+        }
+        return true;
+    }
 
     if (contactForm && formStatus) {
+        [
+            [formNameInput, formNameError],
+            [formPhoneInput, formPhoneError],
+            [formEmailInput, formEmailError]
+        ].forEach(([input, errorEl]) => {
+            if (!input || !errorEl) return;
+            input.addEventListener('input', () => {
+                clearFieldError(input, errorEl);
+                if (!contactForm.querySelector('[aria-invalid="true"]') && formStatus.classList.contains('error')) {
+                    formStatus.textContent = '';
+                    formStatus.className = 'form-status';
+                }
+            });
+        });
+
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const name = document.getElementById('formName').value.trim();
-            const phone = document.getElementById('formPhone').value.trim();
-            const email = document.getElementById('formEmail').value.trim();
+            if (!validateContactForm()) {
+                return;
+            }
+
+            const name = formNameInput.value.trim();
+            const phone = formPhoneInput.value.trim();
+            const email = formEmailInput.value.trim();
             const message = document.getElementById('formChildAge').value.trim();
-
-            // Name validation
-            if (!name || name.length < 2) {
-                showFormStatus('אנא הזינו שם מלא תקין', 'error');
-                return;
-            }
-
-            // Phone validation (Israeli phone regex: 05X-XXXXXXX or landline)
-            const cleanPhone = phone.replace(/[\s\-\(\)]/g, '');
-            const phoneRegex = /^0(5\d|7\d|[23489])\d{7}$/;
-            if (!phoneRegex.test(cleanPhone)) {
-                showFormStatus('אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 052-3367127)', 'error');
-                return;
-            }
-
-            // Optional email validation if filled
-            if (email) {
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    showFormStatus('אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק', 'error');
-                    return;
-                }
-            }
 
             // Prepare friendly mailto and WhatsApp options
             const emailSubject = encodeURIComponent(`פנייה חדשה מהאתר - ${name}`);
