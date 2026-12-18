@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const nameInput = document.getElementById('formName');
             const phoneInput = document.getElementById('formPhone');
             const emailInput = document.getElementById('formEmail');
-            const msgInput = document.getElementById('formChildAge');
+            const msgInput = document.getElementById('formMessage');
             if (nameInput && f.namePlaceholder && nameInput.placeholder !== f.namePlaceholder) {
                 nameInput.placeholder = f.namePlaceholder;
             }
@@ -119,6 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 1. Mobile Navigation Menu Toggle & Responsive Header Drawer Mode
+    const siteHeader = document.querySelector('.site-header');
     const mobileToggle = document.getElementById('mobileMenuToggle');
     const mainNav = document.getElementById('mainNav');
     const headerInner = document.querySelector('.header-inner');
@@ -135,8 +136,17 @@ document.addEventListener('DOMContentLoaded', () => {
         return window.matchMedia('(max-width: 60em)').matches || document.body.classList.contains('header-drawer-mode');
     }
 
+    function syncHeaderHeightVar() {
+        if (!siteHeader) return;
+        const heightPx = Math.ceil(siteHeader.getBoundingClientRect().height);
+        if (heightPx > 0) {
+            document.documentElement.style.setProperty('--header-height', `${heightPx}px`);
+        }
+    }
+
     function openMobileMenu() {
         if (!mobileToggle || !mainNav) return;
+        syncHeaderHeightVar();
         mainNav.classList.add('open');
         document.body.classList.add('nav-open');
         if (navBackdrop) navBackdrop.hidden = false;
@@ -162,6 +172,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const mqDrawer = window.matchMedia('(max-width: 60em)').matches;
         const rootFontSize = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
         let shouldUseDrawer = mqDrawer || (rootFontSize >= 24 && window.innerWidth <= 1600);
+        const zoomedMobileUnstick = rootFontSize >= 24 && window.innerWidth <= 960;
+
+        document.body.classList.toggle('header-zoomed-unstick', zoomedMobileUnstick);
 
         if (!shouldUseDrawer && headerInner && brandLink && mainNav) {
             const wasDrawer = document.body.classList.contains('header-drawer-mode');
@@ -181,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.body.classList.toggle('header-drawer-mode', shouldUseDrawer);
+        syncHeaderHeightVar();
         if (!shouldUseDrawer && mainNav && mainNav.classList.contains('open')) {
             closeMobileMenu();
         }
@@ -243,6 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const headerObserver = new ResizeObserver(() => updateHeaderDrawerMode());
             headerObserver.observe(document.documentElement);
             if (headerInner) headerObserver.observe(headerInner);
+            if (siteHeader) headerObserver.observe(siteHeader);
         }
     }
 
@@ -405,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const formNameInput = document.getElementById('formName');
     const formPhoneInput = document.getElementById('formPhone');
     const formEmailInput = document.getElementById('formEmail');
-    const formChildAgeInput = document.getElementById('formChildAge');
+    const formMessageInput = document.getElementById('formMessage');
     const formCharCounter = document.getElementById('formCharCounter');
     const formNameError = document.getElementById('formNameError');
     const formPhoneError = document.getElementById('formPhoneError');
@@ -416,37 +431,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lastClearedDraft = null;
 
+    function stripBidiIsolates(val) {
+        return typeof val === 'string' ? val.replace(/[\u2066-\u2069]/g, '') : '';
+    }
+
     function updateCharCounter() {
-        if (!formChildAgeInput || !formCharCounter) return;
-        const maxLen = Number(formChildAgeInput.getAttribute('maxlength')) || 600;
-        formCharCounter.textContent = `${formChildAgeInput.value.length} / ${maxLen}`;
+        if (!formMessageInput || !formCharCounter) return;
+        const maxLen = Number(formMessageInput.getAttribute('maxlength')) || 600;
+        formCharCounter.textContent = `${formMessageInput.value.length} / ${maxLen}`;
     }
 
     function getSelectedAgeGroup() {
         for (const chip of formAgeChipButtons) {
-            if (chip.getAttribute('aria-checked') === 'true') {
-                return chip.getAttribute('data-age-range') || chip.textContent.trim();
+            if (chip.getAttribute('aria-pressed') === 'true') {
+                return stripBidiIsolates(chip.getAttribute('data-age-range') || chip.textContent).trim();
             }
         }
         return '';
     }
 
-    function syncChipTabIndexes(focusIndexFallback = 0) {
-        const chips = Array.from(formAgeChipButtons);
-        if (!chips.length) return;
-        const checkedIdx = chips.findIndex(chip => chip.getAttribute('aria-checked') === 'true');
-        const activeIdx = checkedIdx >= 0 ? checkedIdx : Math.min(Math.max(focusIndexFallback, 0), chips.length - 1);
-        chips.forEach((chip, idx) => {
-            chip.setAttribute('tabindex', idx === activeIdx ? '0' : '-1');
-        });
-    }
-
-    function setSelectedAgeGroup(ageRange, focusIndexFallback = 0) {
+    function setSelectedAgeGroup(ageRange) {
+        const cleanTarget = stripBidiIsolates(ageRange).trim();
         formAgeChipButtons.forEach(chip => {
-            const chipVal = chip.getAttribute('data-age-range') || chip.textContent.trim();
-            chip.setAttribute('aria-checked', Boolean(ageRange && chipVal === ageRange) ? 'true' : 'false');
+            const chipVal = stripBidiIsolates(chip.getAttribute('data-age-range') || chip.textContent).trim();
+            chip.setAttribute('aria-pressed', Boolean(cleanTarget && chipVal === cleanTarget) ? 'true' : 'false');
         });
-        syncChipTabIndexes(focusIndexFallback);
     }
 
     function isFormEmpty() {
@@ -454,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
             (formNameInput && formNameInput.value) ||
             (formPhoneInput && formPhoneInput.value) ||
             (formEmailInput && formEmailInput.value) ||
-            (formChildAgeInput && formChildAgeInput.value)
+            (formMessageInput && formMessageInput.value)
         );
         return !hasText && !getSelectedAgeGroup();
     }
@@ -465,6 +474,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function invalidateUndoState() {
+        lastClearedDraft = null;
+        if (formStatus && formStatus.querySelector('.form-status-undo')) {
+            showFormStatus('', '');
+        }
+    }
+
     function saveFormDraft() {
         try {
             const draft = {
@@ -472,7 +488,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 phone: formPhoneInput ? formPhoneInput.value : '',
                 email: formEmailInput ? formEmailInput.value : '',
                 ageGroup: getSelectedAgeGroup(),
-                message: formChildAgeInput ? formChildAgeInput.value : ''
+                message: formMessageInput ? formMessageInput.value : ''
             };
             const hasContent = Boolean(draft.name || draft.phone || draft.email || draft.ageGroup || draft.message);
             if (!hasContent) {
@@ -489,20 +505,18 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const raw = window.sessionStorage.getItem(DRAFT_STORAGE_KEY);
             if (!raw) {
-                syncChipTabIndexes(0);
                 updateClearButtonState();
                 return;
             }
             const draft = JSON.parse(raw);
             if (!draft || typeof draft !== 'object') {
-                syncChipTabIndexes(0);
                 updateClearButtonState();
                 return;
             }
             if (formNameInput && typeof draft.name === 'string') formNameInput.value = draft.name;
             if (formPhoneInput && typeof draft.phone === 'string') formPhoneInput.value = draft.phone;
             if (formEmailInput && typeof draft.email === 'string') formEmailInput.value = draft.email;
-            if (formChildAgeInput && typeof draft.message === 'string') formChildAgeInput.value = draft.message;
+            if (formMessageInput && typeof draft.message === 'string') formMessageInput.value = draft.message;
             const restoredAge = typeof draft.ageGroup === 'string'
                 ? draft.ageGroup
                 : (typeof draft.ageRange === 'string' ? draft.ageRange : '');
@@ -517,47 +531,24 @@ document.addEventListener('DOMContentLoaded', () => {
         restoreFormDraft();
     }
 
-    if (formChildAgeInput && formCharCounter) {
+    if (formMessageInput && formCharCounter) {
         updateCharCounter();
-        formChildAgeInput.addEventListener('input', () => {
-            lastClearedDraft = null;
+        formMessageInput.addEventListener('input', () => {
+            invalidateUndoState();
             updateCharCounter();
             saveFormDraft();
             updateClearButtonState();
         });
     }
 
-    const chipArray = Array.from(formAgeChipButtons);
-    chipArray.forEach((chip, idx) => {
+    formAgeChipButtons.forEach(chip => {
         chip.addEventListener('click', () => {
-            lastClearedDraft = null;
-            const isChecked = chip.getAttribute('aria-checked') === 'true';
-            formAgeChipButtons.forEach(btn => btn.setAttribute('aria-checked', 'false'));
-            if (!isChecked) {
-                chip.setAttribute('aria-checked', 'true');
+            invalidateUndoState();
+            const isPressed = chip.getAttribute('aria-pressed') === 'true';
+            formAgeChipButtons.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+            if (!isPressed) {
+                chip.setAttribute('aria-pressed', 'true');
             }
-            syncChipTabIndexes(idx);
-            saveFormDraft();
-            updateClearButtonState();
-        });
-
-        chip.addEventListener('keydown', (e) => {
-            if (!chipArray.length) return;
-            let nextIdx = -1;
-            if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-                nextIdx = (idx + 1) % chipArray.length;
-            } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-                nextIdx = (idx - 1 + chipArray.length) % chipArray.length;
-            } else {
-                return;
-            }
-            e.preventDefault();
-            lastClearedDraft = null;
-            const nextChip = chipArray[nextIdx];
-            formAgeChipButtons.forEach(btn => btn.setAttribute('aria-checked', 'false'));
-            nextChip.setAttribute('aria-checked', 'true');
-            syncChipTabIndexes(nextIdx);
-            nextChip.focus();
             saveFormDraft();
             updateClearButtonState();
         });
@@ -579,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
             phone: formPhoneInput ? formPhoneInput.value.trim() : '',
             email: formEmailInput ? formEmailInput.value.trim() : '',
             ageGroup: getSelectedAgeGroup(),
-            message: formChildAgeInput ? formChildAgeInput.value.trim() : ''
+            message: formMessageInput ? formMessageInput.value.trim() : ''
         };
     }
 
@@ -630,7 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (input === formNameInput && val.length < 2) {
             setFieldError(formNameInput, formNameError, 'אנא הזינו שם מלא (לפחות 2 תווים)');
         } else if (input === formPhoneInput && !PHONE_REGEX.test(normalizeIsraeliPhone(val))) {
-            setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 052-3367127 או ‎+972 52-336-7127)');
+            setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 050-1234567 או ‎+972 50-123-4567)');
         } else if (input === formEmailInput && !EMAIL_REGEX.test(val)) {
             setFieldError(formEmailInput, formEmailError, 'אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק');
         } else {
@@ -651,7 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const normalizedPhone = normalizeIsraeliPhone(data.phone);
         if (!PHONE_REGEX.test(normalizedPhone)) {
-            setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 052-3367127 או ‎+972 52-336-7127)');
+            setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 050-1234567 או ‎+972 50-123-4567)');
             firstInvalid = firstInvalid || formPhoneInput;
         }
 
@@ -680,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ].forEach(([input, errorEl]) => {
             if (!input || !errorEl) return;
             input.addEventListener('input', () => {
-                lastClearedDraft = null;
+                invalidateUndoState();
                 clearFieldError(input, errorEl);
                 saveFormDraft();
                 updateClearButtonState();
@@ -700,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (formNameInput) formNameInput.value = snapshot.name;
             if (formPhoneInput) formPhoneInput.value = snapshot.phone;
             if (formEmailInput) formEmailInput.value = snapshot.email;
-            if (formChildAgeInput) formChildAgeInput.value = snapshot.message;
+            if (formMessageInput) formMessageInput.value = snapshot.message;
             setSelectedAgeGroup(snapshot.ageGroup);
             updateCharCounter();
             saveFormDraft();
@@ -716,12 +707,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     phone: formPhoneInput ? formPhoneInput.value : '',
                     email: formEmailInput ? formEmailInput.value : '',
                     ageGroup: getSelectedAgeGroup(),
-                    message: formChildAgeInput ? formChildAgeInput.value : ''
+                    message: formMessageInput ? formMessageInput.value : ''
                 };
                 if (formNameInput) formNameInput.value = '';
                 if (formPhoneInput) formPhoneInput.value = '';
                 if (formEmailInput) formEmailInput.value = '';
-                if (formChildAgeInput) formChildAgeInput.value = '';
+                if (formMessageInput) formMessageInput.value = '';
                 setSelectedAgeGroup('');
                 updateCharCounter();
                 clearAllFieldErrors();
@@ -765,6 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
         formStatus.appendChild(document.createTextNode(msg));
 
         if (options.undoLabel && typeof options.onUndo === 'function') {
+            formStatus.appendChild(document.createTextNode(' '));
             const undoBtn = document.createElement('button');
             undoBtn.type = 'button';
             undoBtn.className = 'form-status-undo';
