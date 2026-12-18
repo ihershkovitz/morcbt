@@ -91,12 +91,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('.nav-link');
     const headerCtaBtn = mainNav ? mainNav.querySelector('.header-cta-btn') : null;
 
+    const MENU_ICON_OPEN = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
+    const MENU_ICON_CLOSE = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+
     function openMobileMenu() {
         if (!mobileToggle || !mainNav) return;
         mainNav.classList.add('open');
         mobileToggle.setAttribute('aria-expanded', 'true');
         mobileToggle.setAttribute('aria-label', 'סגירת תפריט ניווט');
-        mobileToggle.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+        mobileToggle.innerHTML = MENU_ICON_CLOSE;
     }
 
     function closeMobileMenu({ returnFocus = false } = {}) {
@@ -104,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mainNav.classList.remove('open');
         mobileToggle.setAttribute('aria-expanded', 'false');
         mobileToggle.setAttribute('aria-label', 'פתיחת תפריט ניווט');
-        mobileToggle.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+        mobileToggle.innerHTML = MENU_ICON_OPEN;
         if (returnFocus) {
             mobileToggle.focus();
         }
@@ -251,9 +254,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const formPhoneInput = document.getElementById('formPhone');
     const formEmailInput = document.getElementById('formEmail');
     const formChildAgeInput = document.getElementById('formChildAge');
+    const formCharCounter = document.getElementById('formCharCounter');
     const formNameError = document.getElementById('formNameError');
     const formPhoneError = document.getElementById('formPhoneError');
     const formEmailError = document.getElementById('formEmailError');
+
+    function updateCharCounter() {
+        if (!formChildAgeInput || !formCharCounter) return;
+        const maxLen = Number(formChildAgeInput.getAttribute('maxlength')) || 600;
+        formCharCounter.textContent = `${formChildAgeInput.value.length} / ${maxLen}`;
+    }
+
+    if (formChildAgeInput && formCharCounter) {
+        updateCharCounter();
+        formChildAgeInput.addEventListener('input', updateCharCounter);
+    }
 
     function getFormCopy(key, fallback) {
         if (typeof SITE_CONTENT !== 'undefined' &&
@@ -275,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function normalizeIsraeliPhone(rawPhone) {
-        let cleaned = rawPhone.replace(/[\s\-\(\)\.\u200e\u200f\u202a-\u202e]/g, '');
+        let cleaned = rawPhone.replace(/[\s\-\u2013\u2014\/\(\)\.\u200e\u200f\u202a-\u202e]/g, '');
         if (cleaned.startsWith('+972')) {
             cleaned = cleaned.slice(4);
             cleaned = cleaned.startsWith('0') ? cleaned : `0${cleaned}`;
@@ -505,7 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 showFormStatus(
                     getFormCopy(
                         'emailStatusMessage',
-                        'נפתחה טיוטת דוא"ל בתוכנת המייל שלך — יש ללחוץ על שליחה כדי להשלים את הפנייה.'
+                        'נפתחה טיוטת דוא"ל אל mor.hershkovitz.cbt@gmail.com בתוכנת המייל שלכם — אם תוכנת המייל לא נפתחה אוטומטית, ניתן להעתיק את הפרטים ולשלוח לכתובת זו.'
                     ),
                     'success'
                 );
@@ -516,6 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Tertiary fallback: copy formatted inquiry details to clipboard
         if (formCopyBtn) {
             formCopyBtn.addEventListener('click', async () => {
+                clearAllFieldErrors();
                 const data = collectFormData();
                 if (!data.name && !data.phone && !data.email && !data.message) {
                     showFormStatus('אנא מלאו את פרטי הפנייה לפני ההעתקה', 'error');
