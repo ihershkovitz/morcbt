@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עורך התוכן — קליניקת מור הרשקוביץ CBT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #FAF7F2;
+            --bg-surface: #FFFFFF;
+            --bg-preview-well: #ECE6DC;
+            --bg-sage: #EEF4ED;
+            --text-main: #2D2622;
+            --text-muted: #5C524B;
+            --primary-dark: #8F4C30;
+            --primary-light: #FBEFEA;
+            --sage: #4D6E4A;
+            --wa-bg: #157A3E;
+            --wa-bg-hover: #116232;
+            --border-color: #E3DACF;
+            --border-control: #8A7F76;
+            --danger: #A62B21;
+            --danger-bg: #FDF2F1;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 2px 8px rgba(45, 38, 34, 0.06);
+            --shadow-md: 0 10px 28px rgba(45, 38, 34, 0.14);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--primary-dark);
+            outline-offset: 2px;
+        }
+
+        /* Top Studio Header */
+        .studio-header {
+            direction: rtl;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            z-index: 20;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .studio-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .studio-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .branch-pill {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--sage);
+            background: var(--bg-sage);
+            border: 1px solid var(--sage);
+            border-radius: var(--radius-full);
+            padding: 2px 10px;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .studio-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .save-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            background: #F4EFE6;
+            color: var(--text-main);
+            border: 1px solid var(--border-control);
+        }
+
+        .save-status.saved {
+            background: var(--bg-sage);
+            color: #2A4B28;
+            border-color: var(--sage);
+        }
+
+        .save-status.saving {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .save-status.error {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .segmented-toggle {
+            display: inline-flex;
+            border: 1px solid var(--border-control);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            background: var(--bg-page);
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font: inherit;
+            font-size: 0.83rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            cursor: pointer;
+            min-height: 36px;
+        }
+
+        .seg-btn[aria-pressed="true"] {
+            background: var(--text-main);
+            color: #FFFFFF;
+        }
+
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            min-height: 36px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-control);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .tool-btn:hover {
+            background: var(--bg-page);
+        }
+
+        .tool-btn[aria-pressed="true"] {
+            background: var(--primary-light);
+            border-color: var(--primary-dark);
+            color: var(--primary-dark);
+        }
+
+        .tool-btn.primary {
+            background: var(--wa-bg);
+            border-color: var(--wa-bg);
+            color: #FFFFFF;
+        }
+
+        .tool-btn.primary:hover {
+            background: var(--wa-bg-hover);
+        }
+
+        .tool-btn.danger {
+            color: var(--danger);
+            border-color: var(--danger);
+            background: var(--danger-bg);
+        }
+
+        /* Main Split Workspace: Force LEFT = Preview, RIGHT = Form */
+        .workspace {
+            display: flex;
+            flex-direction: row;
+            direction: ltr;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* Left Preview Pane */
+        .preview-pane {
+            flex: 1;
+            min-width: 0;
+            background: var(--bg-preview-well);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: stretch;
+            padding: 12px;
+            overflow: auto;
+            position: relative;
+        }
+
+        .preview-frame-shell {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background: var(--bg-surface);
+            border-radius: 14px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: width 0.25s ease;
+        }
+
+        .preview-frame-shell.mobile-mode {
+            width: 390px;
+            max-width: 100%;
+            border-radius: 24px;
+            border: 6px solid #2D2622;
+        }
+
+        #sitePreview {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            background: var(--bg-page);
+        }
+
+        /* Right Form Pane (Hebrew RTL) */
+        .editor-pane {
+            width: 490px;
+            max-width: 46vw;
+            min-width: 340px;
+            direction: rtl;
+            background: var(--bg-surface);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .editor-toolbar {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-page);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            font: inherit;
+            font-size: 0.92rem;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-control);
+            background: var(--bg-surface);
+            color: var(--text-main);
+        }
+
+        .toolbar-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .mini-link-btn {
+            background: none;
+            border: none;
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .editor-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 12px 14px 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Accordion Sections (Native <details> without headings in <summary>) */
+        details.editor-section {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        details.editor-section[hidden] {
+            display: none;
+        }
+
+        details.editor-section > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            background: var(--bg-page);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            user-select: none;
+        }
+
+        details.editor-section > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .summary-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-chevron {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            color: var(--primary-dark);
+            transition: transform 0.2s ease;
+        }
+
+        details.editor-section[open] > summary .summary-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .section-badge {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            padding: 1px 8px;
+        }
+
+        .section-fields {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .group-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            background: #FCFBF9;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .group-card-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .field-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-row[hidden] {
+            display: none;
+        }
+
+        .field-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .field-label {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .field-revert-btn {
+            font: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            border: 1px solid var(--primary-dark);
+            border-radius: var(--radius-full);
+            padding: 1px 9px;
+            cursor: pointer;
+        }
+
+        .field-revert-btn[hidden] {
+            display: none;
+        }
+
+        .field-input,
+        .field-textarea {
+            width: 100%;
+            font: inherit;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-control);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field-textarea {
+            field-sizing: content;
+            height: auto;
+            min-block-size: 3lh;
+            max-block-size: 12lh;
+            resize: vertical;
+        }
+
+        .field-input:focus,
+        .field-textarea:focus {
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 0 3px rgba(143, 76, 48, 0.18);
+            outline: none;
+        }
+
+        .field-row.is-active .field-input,
+        .field-row.is-active .field-textarea {
+            border-color: var(--primary-dark);
+            background: #FFFDF9;
+        }
+
+        .field-input[dir="ltr"],
+        .field-textarea[dir="ltr"] {
+            text-align: left;
+            direction: ltr;
+        }
+
+        .field-hint {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        /* Live SEO / Google / WhatsApp Preview Card */
+        .seo-preview-box {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            background: var(--bg-page);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .seo-preview-kicker {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--sage);
+            margin-bottom: 2px;
+        }
+
+        .seo-preview-url {
+            font-size: 0.76rem;
+            color: #1A5D36;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .seo-preview-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1A0DAB;
+        }
+
+        .seo-preview-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* Native Confirm Dialog */
+        dialog.studio-dialog {
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            max-width: min(420px, calc(100vw - 32px));
+            background: var(--bg-surface);
+            color: var(--text-main);
+            box-shadow: var(--shadow-md);
+            direction: rtl;
+        }
+
+        dialog.studio-dialog:modal {
+            overscroll-behavior: contain;
+        }
+
+        dialog.studio-dialog::backdrop {
+            background: rgba(35, 30, 27, 0.45);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+
+        .dialog-inner {
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dialog-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .dialog-text {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 960px) {
+            body {
+                overflow: auto;
+            }
+            .workspace {
+                flex-direction: column;
+                min-height: 100vh;
+            }
+            .preview-pane {
+                min-height: 50vh;
+            }
+            .editor-pane {
+                width: 100%;
+                max-width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+                min-height: 55vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="studio-header">
+        <div class="studio-brand">
+            <span class="studio-title">עורך הטקסטים — מור הרשקוביץ CBT</span>
+            <span class="branch-pill" id="branchPill">branch: ...</span>
+        </div>
+
+        <div class="studio-controls">
+            <span class="save-status" id="saveStatus" role="status" aria-live="polite">טוען תוכן...</span>
+
+            <div class="segmented-toggle" role="group" aria-label="תצוגת רוחב">
+                <button type="button" class="seg-btn" id="viewportDesktopBtn" aria-pressed="true">דסקטופ</button>
+                <button type="button" class="seg-btn" id="viewportMobileBtn" aria-pressed="false">נייד (390px)</button>
+            </div>
+
+            <button type="button" class="tool-btn" id="clickToEditBtn" aria-pressed="true">לחיצה באתר לעריכה: פעיל</button>
+            <button type="button" class="tool-btn primary" id="saveNowBtn">שמירה עכשיו</button>
+            <button type="button" class="tool-btn danger" id="openRevertBtn">איפוס לגרסת Git</button>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <!-- LEFT PANE: Live Preview of the Site -->
+        <section class="preview-pane" id="previewPane" aria-label="תצוגה מקדימה של האתר">
+            <div class="preview-frame-shell" id="previewShell">
+                <iframe id="sitePreview" src="/" title="תצוגה מקדימה חיה של האתר"></iframe>
+            </div>
+        </section>
+
+        <!-- RIGHT PANE: Hebrew RTL Text Form -->
+        <aside class="editor-pane" id="editorPane" aria-label="טופס עריכת טקסטים">
+            <div class="editor-toolbar">
+                <div class="search-row">
+                    <input type="search" id="fieldSearch" class="search-input" placeholder="חיפוש מילה או משפט באתר..." aria-label="חיפוש טקסט בטופס">
+                </div>
+                <div class="toolbar-meta-row">
+                    <span id="modifiedSummary">0 שדות שונו בסשן</span>
+                    <span>
+                        <button type="button" class="mini-link-btn" id="expandAllBtn">הרחב הכל</button>
+                        <button type="button" class="mini-link-btn" id="collapseAllBtn">כווץ הכל</button>
+                    </span>
+                </div>
+            </div>
+            <div class="editor-scroll" id="editorFieldsRoot"></div>
+        </aside>
+    </div>
+
+    <dialog class="studio-dialog" id="revertDialog" aria-labelledby="revertDialogTitle">
+        <form method="dialog" class="dialog-inner">
+            <h1 class="dialog-title" id="revertDialogTitle">איפוס טקסטים לגרסת Git?</h1>
+            <p class="dialog-text">פעולה זו תחזיר את <code>content.js</code> ואת <code>index.html</code> לגרסה השמורה האחרונה ב-Git ותבטל את כל השינויים שנעשו בעורך.</p>
+            <div class="dialog-actions">
+                <button type="submit" value="cancel" class="tool-btn" autofocus>ביטול</button>
+                <button type="submit" value="confirm" class="tool-btn danger">כן, אפס לגרסת Git</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script>
+    (() => {
+        'use strict';
+
+        const previewFrame = document.getElementById('sitePreview');
+        const previewShell = document.getElementById('previewShell');
+        const editorRoot = document.getElementById('editorFieldsRoot');
+        const saveStatusEl = document.getElementById('saveStatus');
+        const branchPillEl = document.getElementById('branchPill');
+        const modifiedSummaryEl = document.getElementById('modifiedSummary');
+        const searchInput = document.getElementById('fieldSearch');
+        const desktopBtn = document.getElementById('viewportDesktopBtn');
+        const mobileBtn = document.getElementById('viewportMobileBtn');
+        const clickToEditBtn = document.getElementById('clickToEditBtn');
+        const saveNowBtn = document.getElementById('saveNowBtn');
+        const openRevertBtn = document.getElementById('openRevertBtn');
+        const revertDialog = document.getElementById('revertDialog');
+        const expandAllBtn = document.getElementById('expandAllBtn');
+        const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+        let siteContent = null;
+        let initialContent = null;
+        let clickToEdit = true;
+        let currentHighlightKey = null;
+        let dirty = false;
+        let saveInFlight = false;
+        let queuedSave = false;
+        let saveTimer = null;
+        const fieldBindings = new Map(); // fieldKey -> { control, row, sectionEl, revertBtn, part }
+
+        // Utilities
+        function deepClone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function getNested(obj, path) {
+            return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+        }
+
+        function setNested(obj, path, value) {
+            const parts = path.split('.');
+            let cur = obj;
+            for (let i = 0; i < parts.length - 1; i++) {
+                const part = parts[i];
+                if (cur[part] === undefined) return;
+                cur = cur[part];
+            }
+            cur[parts[parts.length - 1]] = value;
+        }
+
+        function stripIsolatesForDisplay(str) {
+            if (typeof str !== 'string') return '';
+            return str.replace(/[\u2066\u2069]/g, '').replace(/\u2011/g, '-');
+        }
+
+        function applyHebrewSmartFormatting(key, rawValue, baselineRaw) {
+            if (typeof rawValue !== 'string') return rawValue;
+            // Preserve exact original string if user did not change visible text
+            if (typeof baselineRaw === 'string' && rawValue === stripIsolatesForDisplay(baselineRaw)) {
+                return baselineRaw;
+            }
+
+            let out = rawValue;
+
+            // Keep phone numbers, email, URLs, placeholders, and age chip values clean without BiDi isolates
+            const plainKeys = (
+                key.startsWith('contact.') ||
+                key.startsWith('meta.') ||
+                key === 'hero.phoneButton' ||
+                key.startsWith('contactSection.form.ageOptions.') ||
+                key.endsWith('Placeholder')
+            );
+            if (!plainKeys) {
+                // Non-breaking hyphens on common Hebrew hyphenated terms
+                out = out
+                    .replace(/תל[-‑]אביב/g, 'תל\u2011אביב')
+                    .replace(/רמת[-‑]גן/g, 'רמת\u2011גן')
+                    .replace(/רגשי[-‑]חברתי/g, 'רגשי\u2011חברתי');
+
+                if (key === 'contactSection.form.emailStatusMessage') {
+                    const email = (siteContent && siteContent.contact && siteContent.contact.email) || 'mor.hershkovitz.cbt@gmail.com';
+                    if (email && out.includes(email)) {
+                        out = out.split(email).join(`\u2066${email}\u2069`);
+                    }
+                } else {
+                    // Wrap numeric ranges like 8-18 / 12–20 / 4-5 in BiDi LTR isolates
+                    out = out.replace(/(^|[^\d\u2066])(\d+\s*[–-]\s*\d+)(?!\d|\u2069)/g, (_, prefix, range) => {
+                        return `${prefix}\u2066${range.replace(/\s*-\s*/g, '–')}\u2069`;
+                    });
+                }
+            }
+            return out;
+        }
+
+        function escapeHtmlText(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function parseHeroTitleParts(html) {
+            const m = String(html || '').match(/^([\s\S]*?)<span>([\s\S]*?)<\/span>([\s\S]*)$/);
+            if (!m) {
+                return { before: String(html || '').trim(), accent: '', after: '' };
+            }
+            const tmp = document.createElement('div');
+            tmp.innerHTML = m[1];
+            const before = tmp.textContent.trim();
+            tmp.innerHTML = m[2];
+            const accent = tmp.textContent.trim();
+            tmp.innerHTML = m[3];
+            const after = tmp.textContent.trim();
+            return { before, accent, after };
+        }
+
+        function assembleHeroTitleHtml(before, accent, after) {
+            const parts = [];
+            if (before.trim()) parts.push(escapeHtmlText(before.trim()));
+            if (accent.trim()) parts.push(`<span>${escapeHtmlText(accent.trim())}</span>`);
+            if (after.trim()) parts.push(escapeHtmlText(after.trim()));
+            return parts.join(' ');
+        }
+
+        function setSaveStatus(state, text) {
+            saveStatusEl.className = `save-status ${state || ''}`.trim();
+            saveStatusEl.textContent = text;
+        }
+
+        function updateModifiedSummary() {
+            let changed = 0;
+            fieldBindings.forEach((binding, bindKey) => {
+                const isModified = isFieldChanged(bindKey);
+                binding.revertBtn.hidden = !isModified;
+                if (isModified) changed += 1;
+            });
+            modifiedSummaryEl.textContent = `${changed} שדות שונו בסשן`;
+        }
+
+        function isFieldChanged(bindKey) {
+            if (!siteContent || !initialContent) return false;
+            if (bindKey.startsWith('hero.titleHtml::')) {
+                return siteContent.hero.titleHtml !== initialContent.hero.titleHtml;
+            }
+            return getNested(siteContent, bindKey) !== getNested(initialContent, bindKey);
+        }
+
+        // Preview Document Bridge
+        function getPreviewDoc() {
+            try {
+                return previewFrame.contentDocument || (previewFrame.contentWindow && previewFrame.contentWindow.document) || null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function injectPreviewHelpers() {
+            const doc = getPreviewDoc();
+            if (!doc || !doc.head) return;
+
+            if (!doc.getElementById('morcbt-editor-highlight-style')) {
+                const style = doc.createElement('style');
+                style.id = 'morcbt-editor-highlight-style';
+                style.textContent = `
+                    @keyframes morcbtPulseGlow {
+                        0%, 100% { box-shadow: 0 0 0 8px rgba(217, 93, 57, 0.24); }
+                        50% { box-shadow: 0 0 0 12px rgba(217, 93, 57, 0.12); }
+                    }
+                    .morcbt-editor-highlight {
+                        outline: 3px solid #D95D39 !important;
+                        outline-offset: 4px !important;
+                        background-color: rgba(255, 243, 205, 0.85) !important;
+                        color: #2D2622 !important;
+                        border-radius: 6px !important;
+                        box-shadow: 0 0 0 8px rgba(217, 93, 57, 0.22) !important;
+                        transition: outline 0.15s ease, background-color 0.15s ease !important;
+                    }
+                    @media (prefers-reduced-motion: no-preference) {
+                        .morcbt-editor-highlight {
+                            animation: morcbtPulseGlow 1.6s ease-in-out infinite;
+                        }
+                    }
+                `;
+                doc.head.appendChild(style);
+            }
+
+            if (!doc.__morcbtEditorClickBound) {
+                doc.__morcbtEditorClickBound = true;
+                doc.addEventListener('click', (e) => {
+                    if (!clickToEdit) return;
+                    const target = e.target.closest(
+                        '[data-content], [data-content-html], [data-content-placeholder], [data-content-age], [data-content-wa], [data-content-phone], [data-content-email], a'
+                    );
+                    if (!target) return;
+
+                    let key =
+                        target.getAttribute('data-content') ||
+                        target.getAttribute('data-content-html') ||
+                        target.getAttribute('data-content-placeholder') ||
+                        target.getAttribute('data-content-age');
+
+                    if (!key) {
+                        const childWithKey = target.querySelector('[data-content]');
+                        if (childWithKey) {
+                            key = childWithKey.getAttribute('data-content');
+                        } else if (target.hasAttribute('data-content-wa')) {
+                            key = 'contact.whatsappGreeting';
+                        } else if (target.hasAttribute('data-content-phone')) {
+                            key = 'contact.phoneRaw';
+                        } else if (target.hasAttribute('data-content-email')) {
+                            key = 'contact.email';
+                        }
+                    }
+
+                    if (target.closest('a, button') && key) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    } else if (target.tagName === 'A') {
+                        e.preventDefault();
+                    }
+
+                    if (key) {
+                        const targetBindKey = key === 'hero.titleHtml' ? 'hero.titleHtml::before' : key;
+                        focusFormField(targetBindKey);
+                    }
+                }, true);
+            }
+        }
+
+        function clearPreviewHighlights(doc) {
+            if (!doc) return;
+            doc.querySelectorAll('.morcbt-editor-highlight').forEach((el) => {
+                el.classList.remove('morcbt-editor-highlight');
+            });
+        }
+
+        function findPreviewTargets(doc, key) {
+            if (!doc) return [];
+            const actualKey = key.startsWith('hero.titleHtml::') ? 'hero.titleHtml' : key;
+            const escKey = CSS.escape(actualKey);
+            let els = Array.from(doc.querySelectorAll(
+                `[data-content="${escKey}"], [data-content-html="${escKey}"], [data-content-placeholder="${escKey}"], [data-content-age="${escKey}"]`
+            ));
+
+            if (els.length === 0) {
+                if (actualKey === 'contact.whatsappGreeting') {
+                    els = Array.from(doc.querySelectorAll('[data-content-wa]'));
+                } else if (actualKey === 'contact.phoneRaw') {
+                    els = Array.from(doc.querySelectorAll('[data-content-phone]'));
+                } else if (actualKey === 'contact.email') {
+                    els = Array.from(doc.querySelectorAll('[data-content-email]'));
+                }
+            }
+            return els;
+        }
+
+        function highlightKeyInPreview(key) {
+            const doc = getPreviewDoc();
+            if (!doc) return;
+
+            currentHighlightKey = key;
+            clearPreviewHighlights(doc);
+
+            const actualKey = key.startsWith('hero.titleHtml::') ? 'hero.titleHtml' : key;
+
+            // Handle modal Accessibility Dialog visibility
+            const a11yDialog = doc.getElementById('accessibilityDialog');
+            if (actualKey.startsWith('accessibilityStatement.')) {
+                if (a11yDialog && !a11yDialog.open) {
+                    a11yDialog.showModal();
+                }
+            } else if (a11yDialog && a11yDialog.open) {
+                a11yDialog.close();
+            }
+
+            // Ensure mobile sticky bar is visible when editing mobileBar.*
+            if (actualKey.startsWith('mobileBar.')) {
+                setViewportMode('mobile');
+                const bar = doc.querySelector('.mobile-action-bar');
+                if (bar) {
+                    bar.classList.add('visible');
+                    bar.inert = false;
+                    bar.setAttribute('aria-hidden', 'false');
+                }
+            }
+
+            const targets = findPreviewTargets(doc, actualKey);
+            if (!targets.length) return;
+
+            targets.forEach((el) => {
+                // Auto-expand collapsed FAQ item if the field sits inside its answer
+                const faqItem = el.closest('.faq-item');
+                if (faqItem) {
+                    const answer = faqItem.querySelector('.faq-answer');
+                    const qBtn = faqItem.querySelector('.faq-question');
+                    if (answer && answer.hidden && qBtn) {
+                        qBtn.click();
+                    }
+                }
+                el.classList.add('morcbt-editor-highlight');
+            });
+
+            targets[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+        }
+
+        function applySingleKeyToPreview(key, val) {
+            const doc = getPreviewDoc();
+            if (!doc || val === undefined || val === null) return;
+
+            const escKey = CSS.escape(key);
+            doc.querySelectorAll(`[data-content="${escKey}"]`).forEach((el) => {
+                if (el.textContent !== String(val)) el.textContent = String(val);
+            });
+            doc.querySelectorAll(`[data-content-html="${escKey}"]`).forEach((el) => {
+                if (el.innerHTML !== String(val)) el.innerHTML = String(val);
+            });
+            doc.querySelectorAll(`[data-content-placeholder="${escKey}"]`).forEach((el) => {
+                if (el.placeholder !== String(val)) el.placeholder = String(val);
+            });
+            doc.querySelectorAll(`[data-content-age="${escKey}"]`).forEach((el) => {
+                el.setAttribute('data-age-range', String(val));
+            });
+
+            if (key === 'meta.title') {
+                doc.title = String(val);
+            }
+
+            if (key === 'contact.phoneRaw' || key === 'contact.whatsappGreeting') {
+                const digits = String((siteContent.contact && siteContent.contact.phoneRaw) || '').replace(/\D/g, '');
+                const greet = String((siteContent.contact && siteContent.contact.whatsappGreeting) || '');
+                const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(greet)}`;
+                doc.querySelectorAll('[data-content-wa]').forEach((el) => el.setAttribute('href', waUrl));
+            }
+            if (key === 'contact.phoneRaw') {
+                doc.querySelectorAll('[data-content-phone]').forEach((el) => el.setAttribute('href', `tel:${val}`));
+            }
+            if (key === 'contact.email') {
+                doc.querySelectorAll('[data-content-email]').forEach((el) => el.setAttribute('href', `mailto:${val}`));
+            }
+
+            // Keep live SITE_CONTENT inside preview synced for form messages & buttons
+            if (previewFrame.contentWindow && previewFrame.contentWindow.SITE_CONTENT) {
+                setNested(previewFrame.contentWindow.SITE_CONTENT, key, val);
+            }
+        }
+
+        function applyAllToPreview() {
+            const doc = getPreviewDoc();
+            if (!doc || !siteContent) return;
+            doc.querySelectorAll('[data-content]').forEach((el) => {
+                const k = el.getAttribute('data-content');
+                const v = getNested(siteContent, k);
+                if (v !== undefined && el.textContent !== String(v)) el.textContent = String(v);
+            });
+            doc.querySelectorAll('[data-content-html]').forEach((el) => {
+                const k = el.getAttribute('data-content-html');
+                const v = getNested(siteContent, k);
+                if (v !== undefined && el.innerHTML !== String(v)) el.innerHTML = String(v);
+            });
+            doc.querySelectorAll('[data-content-placeholder]').forEach((el) => {
+                const k = el.getAttribute('data-content-placeholder');
+                const v = getNested(siteContent, k);
+                if (v !== undefined && el.placeholder !== String(v)) el.placeholder = String(v);
+            });
+            doc.querySelectorAll('[data-content-age]').forEach((el) => {
+                const k = el.getAttribute('data-content-age');
+                const v = getNested(siteContent, k);
+                if (v !== undefined) el.setAttribute('data-age-range', String(v));
+            });
+            if (siteContent.meta && siteContent.meta.title) doc.title = siteContent.meta.title;
+            applySingleKeyToPreview('contact.phoneRaw', siteContent.contact.phoneRaw);
+            applySingleKeyToPreview('contact.email', siteContent.contact.email);
+        }
+
+        // Save Pipeline (600ms debounced + coalesced)
+        function scheduleSave() {
+            dirty = true;
+            setSaveStatus('saving', 'שינויים בהמתנה...');
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(flushSave, 600);
+        }
+
+        async function flushSave() {
+            clearTimeout(saveTimer);
+            if (!siteContent) return;
+            if (saveInFlight) {
+                queuedSave = true;
+                return;
+            }
+            saveInFlight = true;
+            dirty = false;
+            setSaveStatus('saving', 'שומר ומסנכרן...');
+            try {
+                const res = await fetch('/api/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content: siteContent }),
+                });
+                const payload = await res.json();
+                if (!res.ok || !payload.ok) {
+                    throw new Error(payload.error || 'שגיאה בשמירה');
+                }
+                if (payload.branch) branchPillEl.textContent = `branch: ${payload.branch}`;
+                setSaveStatus('saved', 'נשמר וסונכרן ✓');
+            } catch (err) {
+                setSaveStatus('error', `שגיאת שמירה: ${err.message}`);
+            } finally {
+                saveInFlight = false;
+                if (queuedSave || dirty) {
+                    queuedSave = false;
+                    flushSave();
+                }
+            }
+        }
+
+        // Editor Form Schema & Renderer
+        const FORM_SECTIONS = [
+            {
+                id: 'hero',
+                title: '1. אזור ראשי (Hero)',
+                open: true,
+                fields: [
+                    { key: 'hero.badge', label: 'שורת פתיחה (Kicker)' },
+                    { type: 'heroTitle', label: 'כותרת ראשית (H1)' },
+                    { key: 'hero.subtitle', label: 'תת-כותרת (פסקת הסבר)', multiline: true },
+                    { key: 'hero.scope.0', label: 'תגית מסגרת 1 (גילאים)' },
+                    { key: 'hero.scope.1', label: 'תגית מסגרת 2 (מיקום)' },
+                    { key: 'hero.scope.2', label: 'תגית מסגרת 3 (פרטי / קופ"ח)' },
+                    { key: 'hero.whatsappButton', label: 'כפתור וואטסאפ ראשי' },
+                    { key: 'hero.phoneButton', label: 'כפתור חיוג ישיר', dir: 'ltr' },
+                    {
+                        group: 'כרטיס סקירת תחילת הדרך (משמאל/צד הירו)',
+                        items: [
+                            { key: 'hero.editorialTag', label: 'כותרת הכרטיס' },
+                            { key: 'hero.editorialItems.0.title', label: 'שלב 1 — כותרת' },
+                            { key: 'hero.editorialItems.0.desc', label: 'שלב 1 — תיאור', multiline: true },
+                            { key: 'hero.editorialItems.1.title', label: 'שלב 2 — כותרת' },
+                            { key: 'hero.editorialItems.1.desc', label: 'שלב 2 — תיאור', multiline: true },
+                            { key: 'hero.editorialItems.2.title', label: 'שלב 3 — כותרת' },
+                            { key: 'hero.editorialItems.2.desc', label: 'שלב 3 — תיאור', multiline: true },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: 'brandNav',
+                title: '2. כותרת עליונה ותפריט ניווט',
+                fields: [
+                    { key: 'brand.name', label: 'שם הקליניקה / המטפלת' },
+                    { key: 'brand.tagline', label: 'שורת משנה בלוגו' },
+                    { key: 'nav.specialties', label: 'קישור ניווט 1' },
+                    { key: 'nav.approach', label: 'קישור ניווט 2' },
+                    { key: 'nav.about', label: 'קישור ניווט 3' },
+                    { key: 'nav.faq', label: 'קישור ניווט 4' },
+                    { key: 'nav.contact', label: 'קישור ניווט 5' },
+                    { key: 'nav.ctaButton', label: 'כפתור וואטסאפ בתפריט' },
+                ],
+            },
+            {
+                id: 'trust',
+                title: '3. סרט תעודות והסמכות',
+                fields: [0, 1, 2, 3].map((i) => ({
+                    group: `הסמכה ${i + 1}`,
+                    items: [
+                        { key: `trustRibbon.${i}.title`, label: 'כותרת' },
+                        { key: `trustRibbon.${i}.sub`, label: 'פירוט' },
+                    ],
+                })),
+            },
+            {
+                id: 'specialties',
+                title: '4. תחומי התמחות והדרכת הורים',
+                fields: [
+                    { key: 'specialtiesSection.tag', label: 'תגית מדור' },
+                    { key: 'specialtiesSection.title', label: 'כותרת ראשית' },
+                    { key: 'specialtiesSection.description', label: 'תיאור מתחת לכותרת', multiline: true },
+                    ...[0, 1, 2, 3, 4, 5].map((i) => ({
+                        group: i === 5 ? 'רצועת הדרכת הורים מלווה (רוחב מלא)' : `תחום טיפול ${i + 1}`,
+                        items: [
+                            { key: `specialtiesSection.items.${i}.title`, label: 'כותרת' },
+                            { key: `specialtiesSection.items.${i}.desc`, label: 'פירוט', multiline: true },
+                        ],
+                    })),
+                ],
+            },
+            {
+                id: 'approach',
+                title: '5. הגישה הטיפולית ושלבי התהליך',
+                fields: [
+                    { key: 'approachSection.tag', label: 'תגית מדור' },
+                    { key: 'approachSection.title', label: 'כותרת ראשית' },
+                    { key: 'approachSection.paragraph1', label: 'פסקה ראשונה', multiline: true },
+                    { key: 'approachSection.paragraph2', label: 'פסקה שנייה', multiline: true },
+                    ...[0, 1, 2].map((i) => ({
+                        group: `יתרון הגישה ${i + 1}`,
+                        items: [
+                            { key: `approachSection.features.${i}.title`, label: 'כותרת' },
+                            { key: `approachSection.features.${i}.desc`, label: 'תיאור', multiline: true },
+                        ],
+                    })),
+                    { key: 'approachSection.processTitle', label: 'כותרת רשימת השלבים' },
+                    ...[0, 1, 2, 3].map((i) => ({
+                        group: `שלב תהליך ${i + 1}`,
+                        items: [
+                            { key: `approachSection.timeline.${i}.title`, label: 'כותרת שלב' },
+                            { key: `approachSection.timeline.${i}.desc`, label: 'תיאור שלב', multiline: true },
+                        ],
+                    })),
+                ],
+            },
+            {
+                id: 'about',
+                title: '6. אודות מור הרשקוביץ',
+                fields: [
+                    { key: 'aboutSection.tag', label: 'תגית מדור' },
+                    { key: 'aboutSection.name', label: 'כותרת / שם' },
+                    { key: 'aboutSection.title', label: 'תת-כותרת מקצועית' },
+                    { key: 'aboutSection.paragraph1', label: 'פסקת ביו 1', multiline: true },
+                    { key: 'aboutSection.paragraph2', label: 'פסקת ביו 2', multiline: true },
+                    {
+                        group: 'כרטיס החיבור בין בית, כיתה וקליניקה',
+                        items: [
+                            { key: 'aboutSection.bridgeTag', label: 'תגית הכרטיס' },
+                            { key: 'aboutSection.bridgeTitle', label: 'כותרת הכרטיס' },
+                            { key: 'aboutSection.bridgeQuote', label: 'משפט מנחה', multiline: true },
+                            { key: 'aboutSection.bridgeHighlights.0.title', label: 'דגש 1 — כותרת' },
+                            { key: 'aboutSection.bridgeHighlights.0.desc', label: 'דגש 1 — תיאור', multiline: true },
+                            { key: 'aboutSection.bridgeHighlights.1.title', label: 'דגש 2 — כותרת' },
+                            { key: 'aboutSection.bridgeHighlights.1.desc', label: 'דגש 2 — תיאור', multiline: true },
+                            { key: 'aboutSection.bridgeHighlights.2.title', label: 'דגש 3 — כותרת' },
+                            { key: 'aboutSection.bridgeHighlights.2.desc', label: 'דגש 3 — תיאור', multiline: true },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: 'faq',
+                title: '7. שאלות נפוצות (7 שאלות)',
+                fields: [
+                    { key: 'faqSection.tag', label: 'תגית מדור' },
+                    { key: 'faqSection.title', label: 'כותרת ראשית' },
+                    { key: 'faqSection.description', label: 'תיאור מתחת לכותרת', multiline: true },
+                    ...[0, 1, 2, 3, 4, 5, 6].map((i) => ({
+                        group: `שאלה ${i + 1}`,
+                        items: [
+                            { key: `faqSection.items.${i}.q`, label: 'שאלה' },
+                            { key: `faqSection.items.${i}.a`, label: 'תשובה', multiline: true },
+                        ],
+                    })),
+                    { key: 'faqSection.closingPrompt', label: 'משפט סיכום בתחתית השאלות' },
+                    { key: 'faqSection.closingCta', label: 'קישור קפיצה ליצירת קשר' },
+                ],
+            },
+            {
+                id: 'contactSection',
+                title: '8. יצירת קשר וטופס פנייה',
+                fields: [
+                    { key: 'contactSection.tag', label: 'תגית מדור' },
+                    { key: 'contactSection.title', label: 'כותרת ראשית' },
+                    { key: 'contactSection.description', label: 'תיאור', multiline: true },
+                    { key: 'contactSection.replyExpectation', label: 'ציפייה למענה' },
+                    { key: 'contactSection.scopeNote', label: 'הערת מסגרת (גיל / פרונטלי / פרטי)', multiline: true },
+                    {
+                        group: 'כרטיסי ערוצי קשר ישירים',
+                        items: [
+                            { key: 'contactSection.channels.whatsappTitle', label: 'כותרת וואטסאפ' },
+                            { key: 'contactSection.channels.whatsappSub', label: 'תיאור משנה לוואטסאפ' },
+                            { key: 'contactSection.channels.phoneTitle', label: 'כותרת טלפון' },
+                            { key: 'contactSection.channels.emailTitle', label: 'כותרת דוא"ל' },
+                            { key: 'contactSection.channels.locationTitle', label: 'כותרת מיקום' },
+                        ],
+                    },
+                    {
+                        group: 'שדות וכפתורי טופס הפנייה',
+                        items: [
+                            { key: 'contactSection.form.title', label: 'כותרת טופס' },
+                            { key: 'contactSection.form.subtitle', label: 'תיאור מתחת לכותרת', multiline: true },
+                            { key: 'contactSection.form.requiredLegend', label: 'מקרא שדה חובה' },
+                            { key: 'contactSection.form.nameLabel', label: 'תווית שם' },
+                            { key: 'contactSection.form.namePlaceholder', label: 'טקסט רמז (Placeholder) לשם' },
+                            { key: 'contactSection.form.phoneLabel', label: 'תווית טלפון' },
+                            { key: 'contactSection.form.phonePlaceholder', label: 'טקסט רמז לטלפון', dir: 'ltr' },
+                            { key: 'contactSection.form.emailLabel', label: 'תווית דוא"ל' },
+                            { key: 'contactSection.form.emailPlaceholder', label: 'טקסט רמז לדוא"ל', dir: 'ltr' },
+                            { key: 'contactSection.form.ageGroupLabel', label: 'תווית קבוצת גיל' },
+                            { key: 'contactSection.form.ageOptions.0', label: 'כפתור גיל 1', dir: 'ltr' },
+                            { key: 'contactSection.form.ageOptions.1', label: 'כפתור גיל 2', dir: 'ltr' },
+                            { key: 'contactSection.form.ageOptions.2', label: 'כפתור גיל 3', dir: 'ltr' },
+                            { key: 'contactSection.form.messageLabel', label: 'תווית תמצית הפנייה' },
+                            { key: 'contactSection.form.messagePlaceholder', label: 'טקסט רמז לתמצית הפנייה', multiline: true },
+                            { key: 'contactSection.form.submitButton', label: 'כפתור שליחה בוואטסאפ' },
+                            { key: 'contactSection.form.emailButton', label: 'כפתור טיוטת מייל' },
+                            { key: 'contactSection.form.copyButton', label: 'כפתור העתקת הפרטים' },
+                            { key: 'contactSection.form.clearButton', label: 'כפתור ניקוי פרטים' },
+                            { key: 'contactSection.form.helperNote', label: 'הערת פרטיות מתחת לטופס', multiline: true },
+                            { key: 'contactSection.form.clearedStatusMessage', label: 'הודעה לאחר ניקוי' },
+                            { key: 'contactSection.form.whatsappStatusMessage', label: 'הודעה לאחר פתיחת וואטסאפ', multiline: true },
+                            { key: 'contactSection.form.whatsappPopupBlockedMessage', label: 'הודעה אם הדפדפן חסם חלון', multiline: true },
+                            { key: 'contactSection.form.emailStatusMessage', label: 'הודעה לאחר לחיצה על טיוטת מייל', multiline: true },
+                            { key: 'contactSection.form.copySuccessMessage', label: 'הודעת הצלחה בהעתקה', multiline: true },
+                            { key: 'contactSection.form.copyErrorMessage', label: 'הודעת שגיאה בהעתקה', multiline: true },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: 'footerMobile',
+                title: '9. כותרת תחתונה (Footer) וסרגל נייד',
+                fields: [
+                    { key: 'footer.brandTitle', label: 'כותרת בפוטר' },
+                    { key: 'footer.brandDescription', label: 'תיאור קליניקה בפוטר', multiline: true },
+                    { key: 'footer.quickNavTitle', label: 'כותרת עמודת ניווט' },
+                    { key: 'footer.contactInfoTitle', label: 'כותרת עמודת התקשרות' },
+                    { key: 'footer.whatsappLinkText', label: 'טקסט קישור וואטסאפ בפוטר' },
+                    { key: 'footer.copyright', label: 'שורת זכויות יוצרים' },
+                    { key: 'footer.accessibilityButton', label: 'כפתור הצהרת נגישות' },
+                    { key: 'footer.backToTop', label: 'קישור חזרה לראש העמוד' },
+                    {
+                        group: 'סרגל פעולה תחתון בנייד (Mobile Sticky Bar)',
+                        items: [
+                            { key: 'mobileBar.whatsappText', label: 'כפתור וואטסאפ בנייד וטאבלט' },
+                            { key: 'mobileBar.phoneText', label: 'כפתור חיוג ישיר בנייד' },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: 'accessibility',
+                title: '10. הצהרת נגישות (נפתח בחלונית)',
+                fields: [
+                    { key: 'accessibilityStatement.title', label: 'כותרת הצהרה' },
+                    { key: 'accessibilityStatement.intro', label: 'פתיח ההצהרה', multiline: true },
+                    { key: 'accessibilityStatement.featuresTitle', label: 'כותרת רשימת התאמות' },
+                    { key: 'accessibilityStatement.features.0', label: 'סעיף נגישות 1', multiline: true },
+                    { key: 'accessibilityStatement.features.1', label: 'סעיף נגישות 2', multiline: true },
+                    { key: 'accessibilityStatement.features.2', label: 'סעיף נגישות 3', multiline: true },
+                    { key: 'accessibilityStatement.features.3', label: 'סעיף נגישות 4', multiline: true },
+                    { key: 'accessibilityStatement.clinicAccessTitle', label: 'כותרת נגישות פיזית' },
+                    { key: 'accessibilityStatement.clinicAccess', label: 'פירוט נגישות פיזית', multiline: true },
+                    { key: 'accessibilityStatement.contactTitle', label: 'כותרת פנייה בנושאי נגישות' },
+                    { key: 'accessibilityStatement.contactIntro', label: 'הקדמה ליצירת קשר', multiline: true },
+                    { key: 'accessibilityStatement.phoneLabel', label: 'תווית טלפון' },
+                    { key: 'accessibilityStatement.emailLabel', label: 'תווית דוא"ל' },
+                    { key: 'accessibilityStatement.lastUpdated', label: 'שורת תאריך עדכון' },
+                ],
+            },
+            {
+                id: 'contactDetails',
+                title: '11. פרטי קשר גלובליים (מספר, מייל, הודעת פתיחה)',
+                fields: [
+                    { key: 'contact.phone', label: 'טלפון לתצוגה', dir: 'ltr' },
+                    { key: 'contact.phoneRaw', label: 'טלפון לחיוג ו-wa.me (עם +972)', dir: 'ltr' },
+                    { key: 'contact.email', label: 'כתובת דוא"ל', dir: 'ltr' },
+                    { key: 'contact.locationShort', label: 'כתובת קצרה (בפוטר)' },
+                    { key: 'contact.locationFull', label: 'כתובת מלאה (באזור יצירת קשר)' },
+                    { key: 'contact.whatsappGreeting', label: 'הודעת ברירת מחדל בפתיחת וואטסאפ', multiline: true },
+                ],
+            },
+            {
+                id: 'meta',
+                title: '12. SEO ושיתוף בגוגל ובוואטסאפ',
+                hasSeoPreview: true,
+                fields: [
+                    { key: 'meta.title', label: 'כותרת כרטיסיית דפדפן וגוגל (Title)' },
+                    { key: 'meta.description', label: 'תיאור לגוגל (Meta Description)', multiline: true },
+                    { key: 'meta.keywords', label: 'מילות מפתח (Keywords)', multiline: true },
+                    { key: 'meta.ogTitle', label: 'כותרת בשיתוף בוואטסאפ / פייסבוק (OG Title)' },
+                    { key: 'meta.ogDescription', label: 'תיאור בשיתוף בוואטסאפ / פייסבוק (OG Description)', multiline: true },
+                    { key: 'meta.ogUrl', label: 'כתובת האתר הקנונית (URL)', dir: 'ltr' },
+                    { key: 'meta.ogImage', label: 'תמונת תצוגה מקדימה בשיתוף (OG Image URL)', dir: 'ltr' },
+                ],
+            },
+        ];
+
+        function focusFormField(bindKey) {
+            const binding = fieldBindings.get(bindKey);
+            if (!binding) return;
+            binding.sectionEl.open = true;
+            binding.row.hidden = false;
+            binding.row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            binding.control.focus({ preventScroll: true });
+            setActiveFormRow(binding.row);
+            highlightKeyInPreview(bindKey);
+        }
+
+        function setActiveFormRow(activeRow) {
+            fieldBindings.forEach((b) => {
+                b.row.classList.toggle('is-active', b.row === activeRow);
+            });
+        }
+
+        function createFieldRow(spec, sectionEl) {
+            const row = document.createElement('div');
+            row.className = 'field-row';
+            row.dataset.bindKey = spec.key;
+
+            const head = document.createElement('div');
+            head.className = 'field-head';
+
+            const label = document.createElement('label');
+            label.className = 'field-label';
+            const inputId = `field_${spec.key.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+            label.htmlFor = inputId;
+            label.textContent = spec.label;
+
+            const revertBtn = document.createElement('button');
+            revertBtn.type = 'button';
+            revertBtn.className = 'field-revert-btn';
+            revertBtn.textContent = 'בטל';
+            revertBtn.hidden = true;
+
+            head.appendChild(label);
+            head.appendChild(revertBtn);
+
+            const control = document.createElement(spec.multiline ? 'textarea' : 'input');
+            control.id = inputId;
+            control.className = spec.multiline ? 'field-textarea' : 'field-input';
+            if (!spec.multiline) control.type = 'text';
+            if (spec.dir === 'ltr') control.dir = 'ltr';
+
+            const rawVal = getNested(siteContent, spec.key) ?? '';
+            control.value = stripIsolatesForDisplay(rawVal);
+
+            const handleFocus = () => {
+                setActiveFormRow(row);
+                highlightKeyInPreview(spec.key);
+            };
+
+            const handleInput = () => {
+                const baselineRaw = getNested(initialContent, spec.key);
+                const formatted = applyHebrewSmartFormatting(spec.key, control.value, baselineRaw);
+                setNested(siteContent, spec.key, formatted);
+                applySingleKeyToPreview(spec.key, formatted);
+                updateSeoPreview();
+                updateModifiedSummary();
+                scheduleSave();
+            };
+
+            control.addEventListener('focus', handleFocus);
+            control.addEventListener('click', handleFocus);
+            control.addEventListener('input', handleInput);
+
+            revertBtn.addEventListener('click', () => {
+                const origRaw = getNested(initialContent, spec.key) ?? '';
+                setNested(siteContent, spec.key, origRaw);
+                control.value = stripIsolatesForDisplay(origRaw);
+                applySingleKeyToPreview(spec.key, origRaw);
+                updateSeoPreview();
+                updateModifiedSummary();
+                highlightKeyInPreview(spec.key);
+                scheduleSave();
+            });
+
+            row.appendChild(head);
+            row.appendChild(control);
+            if (spec.hint) {
+                const hint = document.createElement('span');
+                hint.className = 'field-hint';
+                hint.textContent = spec.hint;
+                row.appendChild(hint);
+            }
+
+            fieldBindings.set(spec.key, {
+                control,
+                row,
+                sectionEl,
+                revertBtn,
+                searchText: () => `${spec.label} ${control.value}`.toLowerCase(),
+            });
+
+            return row;
+        }
+
+        function createHeroTitleEditor(spec, sectionEl) {
+            const card = document.createElement('div');
+            card.className = 'group-card';
+
+            const cardHead = document.createElement('div');
+            cardHead.className = 'field-head';
+            const titleEl = document.createElement('span');
+            titleEl.className = 'group-card-title';
+            titleEl.textContent = spec.label;
+
+            const revertBtn = document.createElement('button');
+            revertBtn.type = 'button';
+            revertBtn.className = 'field-revert-btn';
+            revertBtn.textContent = 'בטל';
+            revertBtn.hidden = true;
+
+            cardHead.appendChild(titleEl);
+            cardHead.appendChild(revertBtn);
+            card.appendChild(cardHead);
+
+            const initialParts = parseHeroTitleParts(siteContent.hero && siteContent.hero.titleHtml);
+            const subDefs = [
+                { part: 'before', label: 'פתיח הכותרת', value: initialParts.before },
+                { part: 'accent', label: 'חלק מודגש (בצבע טרקוטה)', value: initialParts.accent },
+                { part: 'after', label: 'סיום הכותרת', value: initialParts.after },
+            ];
+            const inputs = {};
+
+            const syncHeroTitle = () => {
+                const origTitle = initialContent.hero.titleHtml;
+                const origParts = parseHeroTitleParts(origTitle);
+                if (
+                    inputs.before.value.trim() === origParts.before &&
+                    inputs.accent.value.trim() === origParts.accent &&
+                    inputs.after.value.trim() === origParts.after
+                ) {
+                    siteContent.hero.titleHtml = origTitle;
+                } else {
+                    siteContent.hero.titleHtml = assembleHeroTitleHtml(
+                        inputs.before.value,
+                        inputs.accent.value,
+                        inputs.after.value
+                    );
+                }
+                applySingleKeyToPreview('hero.titleHtml', siteContent.hero.titleHtml);
+                updateModifiedSummary();
+                scheduleSave();
+            };
+
+            subDefs.forEach((sub) => {
+                const row = document.createElement('div');
+                row.className = 'field-row';
+                const lbl = document.createElement('label');
+                lbl.className = 'field-label';
+                const id = `field_hero_title_${sub.part}`;
+                lbl.htmlFor = id;
+                lbl.textContent = sub.label;
+
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.id = id;
+                inp.className = 'field-input';
+                inp.value = sub.value;
+                inputs[sub.part] = inp;
+
+                inp.addEventListener('focus', () => {
+                    setActiveFormRow(row);
+                    highlightKeyInPreview('hero.titleHtml');
+                });
+                inp.addEventListener('click', () => {
+                    setActiveFormRow(row);
+                    highlightKeyInPreview('hero.titleHtml');
+                });
+                inp.addEventListener('input', syncHeroTitle);
+
+                row.appendChild(lbl);
+                row.appendChild(inp);
+                card.appendChild(row);
+
+                const bindKey = `hero.titleHtml::${sub.part}`;
+                fieldBindings.set(bindKey, {
+                    control: inp,
+                    row,
+                    sectionEl,
+                    revertBtn,
+                    searchText: () => `${sub.label} ${inp.value}`.toLowerCase(),
+                });
+            });
+
+            revertBtn.addEventListener('click', () => {
+                const origTitle = initialContent.hero.titleHtml;
+                const origParts = parseHeroTitleParts(origTitle);
+                inputs.before.value = origParts.before;
+                inputs.accent.value = origParts.accent;
+                inputs.after.value = origParts.after;
+                siteContent.hero.titleHtml = origTitle;
+                applySingleKeyToPreview('hero.titleHtml', origTitle);
+                updateModifiedSummary();
+                highlightKeyInPreview('hero.titleHtml');
+                scheduleSave();
+            });
+
+            return card;
+        }
+
+        let seoPreviewRefs = null;
+        function updateSeoPreview() {
+            if (!seoPreviewRefs || !siteContent || !siteContent.meta) return;
+            seoPreviewRefs.url.textContent = siteContent.meta.ogUrl || 'https://mor-cbt.com/';
+            seoPreviewRefs.title.textContent = siteContent.meta.title || '';
+            seoPreviewRefs.desc.textContent = siteContent.meta.description || '';
+        }
+
+        function countFieldsInSection(sec) {
+            let n = 0;
+            sec.fields.forEach((entry) => {
+                if (entry.type === 'heroTitle') n += 3;
+                else if (entry.group) n += entry.items.length;
+                else n += 1;
+            });
+            return n;
+        }
+
+        function renderEditorForm() {
+            editorRoot.textContent = '';
+            fieldBindings.clear();
+            seoPreviewRefs = null;
+
+            FORM_SECTIONS.forEach((sec) => {
+                const details = document.createElement('details');
+                details.className = 'editor-section';
+                details.id = `sec_${sec.id}`;
+                if (sec.open) details.open = true;
+
+                const summary = document.createElement('summary');
+                const titleWrap = document.createElement('span');
+                titleWrap.className = 'summary-title-wrap';
+                titleWrap.innerHTML = `<svg class="summary-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>`;
+                const titleSpan = document.createElement('span');
+                titleSpan.textContent = sec.title;
+                titleWrap.appendChild(titleSpan);
+
+                const badge = document.createElement('span');
+                badge.className = 'section-badge';
+                badge.textContent = `${countFieldsInSection(sec)} שדות`;
+
+                summary.appendChild(titleWrap);
+                summary.appendChild(badge);
+                details.appendChild(summary);
+
+                const body = document.createElement('div');
+                body.className = 'section-fields';
+
+                if (sec.hasSeoPreview) {
+                    const box = document.createElement('div');
+                    box.className = 'seo-preview-box';
+                    box.innerHTML = `
+                        <div class="seo-preview-kicker">תצוגה משוערת בגוגל ובוואטסאפ (לא מוצג בגוף הדף)</div>
+                        <div class="seo-preview-url"></div>
+                        <div class="seo-preview-title"></div>
+                        <div class="seo-preview-desc"></div>
+                    `;
+                    seoPreviewRefs = {
+                        url: box.querySelector('.seo-preview-url'),
+                        title: box.querySelector('.seo-preview-title'),
+                        desc: box.querySelector('.seo-preview-desc'),
+                    };
+                    body.appendChild(box);
+                }
+
+                sec.fields.forEach((entry) => {
+                    if (entry.type === 'heroTitle') {
+                        body.appendChild(createHeroTitleEditor(entry, details));
+                    } else if (entry.group) {
+                        const groupCard = document.createElement('div');
+                        groupCard.className = 'group-card';
+                        const groupTitle = document.createElement('div');
+                        groupTitle.className = 'group-card-title';
+                        groupTitle.textContent = entry.group;
+                        groupCard.appendChild(groupTitle);
+                        entry.items.forEach((item) => {
+                            groupCard.appendChild(createFieldRow(item, details));
+                        });
+                        body.appendChild(groupCard);
+                    } else {
+                        body.appendChild(createFieldRow(entry, details));
+                    }
+                });
+
+                details.appendChild(body);
+                editorRoot.appendChild(details);
+            });
+
+            updateSeoPreview();
+            updateModifiedSummary();
+        }
+
+        // Search Filter
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim().toLowerCase();
+            const sections = editorRoot.querySelectorAll('details.editor-section');
+
+            if (!query) {
+                sections.forEach((sec) => {
+                    sec.hidden = false;
+                });
+                fieldBindings.forEach((b) => {
+                    b.row.hidden = false;
+                });
+                return;
+            }
+
+            const matchedSections = new Set();
+            fieldBindings.forEach((b) => {
+                const match = b.searchText().includes(query);
+                b.row.hidden = !match;
+                if (match) matchedSections.add(b.sectionEl);
+            });
+
+            sections.forEach((sec) => {
+                const show = matchedSections.has(sec);
+                sec.hidden = !show;
+                if (show) sec.open = true;
+            });
+        });
+
+        expandAllBtn.addEventListener('click', () => {
+            editorRoot.querySelectorAll('details.editor-section').forEach((d) => {
+                if (!d.hidden) d.open = true;
+            });
+        });
+
+        collapseAllBtn.addEventListener('click', () => {
+            editorRoot.querySelectorAll('details.editor-section').forEach((d) => {
+                d.open = false;
+            });
+        });
+
+        // Viewport Mode Toggle
+        function setViewportMode(mode) {
+            const isMobile = mode === 'mobile';
+            previewShell.classList.toggle('mobile-mode', isMobile);
+            desktopBtn.setAttribute('aria-pressed', isMobile ? 'false' : 'true');
+            mobileBtn.setAttribute('aria-pressed', isMobile ? 'true' : 'false');
+        }
+
+        desktopBtn.addEventListener('click', () => setViewportMode('desktop'));
+        mobileBtn.addEventListener('click', () => setViewportMode('mobile'));
+
+        // Click-to-Edit Toggle
+        clickToEditBtn.addEventListener('click', () => {
+            clickToEdit = !clickToEdit;
+            clickToEditBtn.setAttribute('aria-pressed', clickToEdit ? 'true' : 'false');
+            clickToEditBtn.textContent = clickToEdit ? 'לחיצה באתר לעריכה: פעיל' : 'לחיצה באתר לעריכה: כבוי (מצב גלישה)';
+        });
+
+        // Manual Save Now
+        saveNowBtn.addEventListener('click', () => {
+            flushSave();
+        });
+
+        // Native Dialog for Git Revert
+        openRevertBtn.addEventListener('click', () => {
+            revertDialog.showModal();
+        });
+
+        revertDialog.addEventListener('close', async () => {
+            const action = revertDialog.returnValue;
+            revertDialog.returnValue = '';
+            if (action !== 'confirm') return;
+
+            clearTimeout(saveTimer);
+            setSaveStatus('saving', 'מאפס לגרסת Git...');
+            try {
+                const res = await fetch('/api/revert', { method: 'POST' });
+                const payload = await res.json();
+                if (!res.ok || !payload.ok) throw new Error(payload.error || 'שגיאה באיפוס');
+                siteContent = deepClone(payload.content);
+                initialContent = deepClone(payload.content);
+                renderEditorForm();
+                previewFrame.contentWindow.location.reload();
+                setSaveStatus('saved', 'הטקסטים אופסו לגרסת Git ✓');
+            } catch (err) {
+                setSaveStatus('error', `שגיאת איפוס: ${err.message}`);
+            }
+        });
+
+        // Keyboard shortcut Cmd+S / Ctrl+S
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+                e.preventDefault();
+                flushSave();
+            }
+        });
+
+        // Iframe load integration
+        previewFrame.addEventListener('load', () => {
+            injectPreviewHelpers();
+            if (siteContent) {
+                applyAllToPreview();
+                if (currentHighlightKey) highlightKeyInPreview(currentHighlightKey);
+            }
+        });
+
+        // Boot
+        async function loadInitialContent() {
+            try {
+                const res = await fetch('/api/content', { cache: 'no-store' });
+                const payload = await res.json();
+                if (!res.ok || !payload.ok) throw new Error(payload.error || 'טעינת התוכן נכשלה');
+                siteContent = deepClone(payload.content);
+                initialContent = deepClone(payload.content);
+                branchPillEl.textContent = `branch: ${payload.branch || 'unknown'}`;
+                renderEditorForm();
+                injectPreviewHelpers();
+                applyAllToPreview();
+                setSaveStatus('saved', 'נשמר וסונכרן ✓');
+            } catch (err) {
+                setSaveStatus('error', `שגיאה בטעינה: ${err.message}`);
+            }
+        }
+
+        loadInitialContent();
+    })();
+    </script>
+</body>
+</html>
