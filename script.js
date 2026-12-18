@@ -118,9 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
         applySiteContent(SITE_CONTENT);
     }
 
-    // 1. Mobile Navigation Menu Toggle
+    // 1. Mobile Navigation Menu Toggle & Responsive Header Drawer Mode
     const mobileToggle = document.getElementById('mobileMenuToggle');
     const mainNav = document.getElementById('mainNav');
+    const headerInner = document.querySelector('.header-inner');
+    const brandLink = headerInner ? headerInner.querySelector('.brand-link') : null;
+    const desktopNavList = mainNav ? mainNav.querySelector('.nav-links') : null;
     const navBackdrop = document.getElementById('navBackdrop');
     const navLinks = document.querySelectorAll('.nav-link');
     const headerCtaBtn = mainNav ? mainNav.querySelector('.header-cta-btn') : null;
@@ -128,9 +131,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const MENU_ICON_OPEN = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
     const MENU_ICON_CLOSE = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
 
+    function isDrawerMode() {
+        return window.matchMedia('(max-width: 60em)').matches || document.body.classList.contains('header-drawer-mode');
+    }
+
     function openMobileMenu() {
         if (!mobileToggle || !mainNav) return;
         mainNav.classList.add('open');
+        document.body.classList.add('nav-open');
         if (navBackdrop) navBackdrop.hidden = false;
         mobileToggle.setAttribute('aria-expanded', 'true');
         mobileToggle.setAttribute('aria-label', 'סגירת תפריט ניווט');
@@ -140,6 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeMobileMenu({ returnFocus = false } = {}) {
         if (!mobileToggle || !mainNav || !mainNav.classList.contains('open')) return;
         mainNav.classList.remove('open');
+        document.body.classList.remove('nav-open');
         if (navBackdrop) navBackdrop.hidden = true;
         mobileToggle.setAttribute('aria-expanded', 'false');
         mobileToggle.setAttribute('aria-label', 'פתיחת תפריט ניווט');
@@ -149,7 +158,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function updateHeaderDrawerMode() {
+        const mqDrawer = window.matchMedia('(max-width: 60em)').matches;
+        const rootFontSize = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+        let shouldUseDrawer = mqDrawer || (rootFontSize >= 24 && window.innerWidth <= 1600);
+
+        if (!shouldUseDrawer && headerInner && brandLink && mainNav) {
+            const wasDrawer = document.body.classList.contains('header-drawer-mode');
+            if (wasDrawer) {
+                document.body.classList.remove('header-drawer-mode');
+            }
+            const availableWidth = headerInner.clientWidth;
+            const navItemsWidth = Array.from(navLinks).reduce((sum, link) => sum + link.getBoundingClientRect().width, 0);
+            const ctaWidth = headerCtaBtn ? headerCtaBtn.getBoundingClientRect().width : 0;
+            const navGapAllowance = Math.max(0, navLinks.length - 1) * 18 + 64;
+            const requiredWidth = brandLink.getBoundingClientRect().width + navItemsWidth + ctaWidth + navGapAllowance;
+            const navWrapped = (mainNav.offsetTop > brandLink.offsetTop + 12) ||
+                (desktopNavList && desktopNavList.scrollWidth > desktopNavList.clientWidth + 2);
+            if (requiredWidth > availableWidth || navWrapped) {
+                shouldUseDrawer = true;
+            }
+        }
+
+        document.body.classList.toggle('header-drawer-mode', shouldUseDrawer);
+        if (!shouldUseDrawer && mainNav && mainNav.classList.contains('open')) {
+            closeMobileMenu();
+        }
+    }
+
     if (mobileToggle && mainNav) {
+        updateHeaderDrawerMode();
+
         mobileToggle.addEventListener('click', () => {
             if (mainNav.classList.contains('open')) {
                 closeMobileMenu();
@@ -171,11 +210,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Close mobile menu when keyboard focus leaves both nav drawer and toggle button
         const handleMenuFocusOut = (e) => {
-            if (!mainNav.classList.contains('open')) return;
+            if (!mainNav.classList.contains('open') || !isDrawerMode()) return;
             const nextTarget = e.relatedTarget || document.activeElement;
             if (!nextTarget || (!mainNav.contains(nextTarget) && !mobileToggle.contains(nextTarget))) {
                 window.requestAnimationFrame(() => {
-                    if (!mainNav.classList.contains('open')) return;
+                    if (!mainNav.classList.contains('open') || !isDrawerMode()) return;
                     const active = document.activeElement;
                     if (!mainNav.contains(active) && !mobileToggle.contains(active)) {
                         closeMobileMenu();
@@ -188,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Close mobile menu on Escape or outside click
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+            if (e.key === 'Escape' && isDrawerMode() && mainNav.classList.contains('open')) {
                 closeMobileMenu({ returnFocus: true });
             }
         });
@@ -199,11 +238,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        window.addEventListener('resize', () => {
-            if (!window.matchMedia('(max-width: 60em)').matches && mainNav.classList.contains('open')) {
-                closeMobileMenu();
-            }
-        }, { passive: true });
+        window.addEventListener('resize', updateHeaderDrawerMode, { passive: true });
+        if ('ResizeObserver' in window) {
+            const headerObserver = new ResizeObserver(() => updateHeaderDrawerMode());
+            headerObserver.observe(document.documentElement);
+            if (headerInner) headerObserver.observe(headerInner);
+        }
     }
 
     // 2. Active Navigation Link on Scroll (IntersectionObserver + bottom guard)
@@ -232,7 +272,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!navTargetSections.length) return;
 
         const docHeight = document.documentElement.scrollHeight;
-        if (window.innerHeight + window.scrollY >= docHeight - 48) {
+        const contactEl = document.getElementById('contact');
+        if (
+            contactEl &&
+            window.innerHeight + window.scrollY >= docHeight - 48 &&
+            contactEl.getBoundingClientRect().top < window.innerHeight * 0.85
+        ) {
             setActiveNavLink('contact');
             return;
         }
@@ -368,6 +413,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const DRAFT_STORAGE_KEY = 'morcbt_inquiry_draft_v1';
     const PHONE_REGEX = /^0(5\d|7\d|[23489])\d{7}$/;
     const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastClearedDraft = null;
 
     function updateCharCounter() {
         if (!formChildAgeInput || !formCharCounter) return;
@@ -375,20 +422,47 @@ document.addEventListener('DOMContentLoaded', () => {
         formCharCounter.textContent = `${formChildAgeInput.value.length} / ${maxLen}`;
     }
 
-    function getSelectedAgeRange() {
+    function getSelectedAgeGroup() {
         for (const chip of formAgeChipButtons) {
-            if (chip.getAttribute('aria-pressed') === 'true') {
+            if (chip.getAttribute('aria-checked') === 'true') {
                 return chip.getAttribute('data-age-range') || chip.textContent.trim();
             }
         }
         return '';
     }
 
-    function setSelectedAgeRange(ageRange) {
+    function syncChipTabIndexes(focusIndexFallback = 0) {
+        const chips = Array.from(formAgeChipButtons);
+        if (!chips.length) return;
+        const checkedIdx = chips.findIndex(chip => chip.getAttribute('aria-checked') === 'true');
+        const activeIdx = checkedIdx >= 0 ? checkedIdx : Math.min(Math.max(focusIndexFallback, 0), chips.length - 1);
+        chips.forEach((chip, idx) => {
+            chip.setAttribute('tabindex', idx === activeIdx ? '0' : '-1');
+        });
+    }
+
+    function setSelectedAgeGroup(ageRange, focusIndexFallback = 0) {
         formAgeChipButtons.forEach(chip => {
             const chipVal = chip.getAttribute('data-age-range') || chip.textContent.trim();
-            chip.setAttribute('aria-pressed', Boolean(ageRange && chipVal === ageRange) ? 'true' : 'false');
+            chip.setAttribute('aria-checked', Boolean(ageRange && chipVal === ageRange) ? 'true' : 'false');
         });
+        syncChipTabIndexes(focusIndexFallback);
+    }
+
+    function isFormEmpty() {
+        const hasText = Boolean(
+            (formNameInput && formNameInput.value) ||
+            (formPhoneInput && formPhoneInput.value) ||
+            (formEmailInput && formEmailInput.value) ||
+            (formChildAgeInput && formChildAgeInput.value)
+        );
+        return !hasText && !getSelectedAgeGroup();
+    }
+
+    function updateClearButtonState() {
+        if (formClearBtn) {
+            formClearBtn.disabled = isFormEmpty();
+        }
     }
 
     function saveFormDraft() {
@@ -397,10 +471,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: formNameInput ? formNameInput.value : '',
                 phone: formPhoneInput ? formPhoneInput.value : '',
                 email: formEmailInput ? formEmailInput.value : '',
-                ageRange: getSelectedAgeRange(),
+                ageGroup: getSelectedAgeGroup(),
                 message: formChildAgeInput ? formChildAgeInput.value : ''
             };
-            const hasContent = Boolean(draft.name || draft.phone || draft.email || draft.ageRange || draft.message);
+            const hasContent = Boolean(draft.name || draft.phone || draft.email || draft.ageGroup || draft.message);
             if (!hasContent) {
                 window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
             } else {
@@ -414,17 +488,29 @@ document.addEventListener('DOMContentLoaded', () => {
     function restoreFormDraft() {
         try {
             const raw = window.sessionStorage.getItem(DRAFT_STORAGE_KEY);
-            if (!raw) return;
+            if (!raw) {
+                syncChipTabIndexes(0);
+                updateClearButtonState();
+                return;
+            }
             const draft = JSON.parse(raw);
-            if (!draft || typeof draft !== 'object') return;
+            if (!draft || typeof draft !== 'object') {
+                syncChipTabIndexes(0);
+                updateClearButtonState();
+                return;
+            }
             if (formNameInput && typeof draft.name === 'string') formNameInput.value = draft.name;
             if (formPhoneInput && typeof draft.phone === 'string') formPhoneInput.value = draft.phone;
             if (formEmailInput && typeof draft.email === 'string') formEmailInput.value = draft.email;
             if (formChildAgeInput && typeof draft.message === 'string') formChildAgeInput.value = draft.message;
-            if (typeof draft.ageRange === 'string') setSelectedAgeRange(draft.ageRange);
+            const restoredAge = typeof draft.ageGroup === 'string'
+                ? draft.ageGroup
+                : (typeof draft.ageRange === 'string' ? draft.ageRange : '');
+            setSelectedAgeGroup(restoredAge);
         } catch (_) {
             // Ignore malformed or blocked sessionStorage
         }
+        updateClearButtonState();
     }
 
     if (contactForm) {
@@ -434,19 +520,46 @@ document.addEventListener('DOMContentLoaded', () => {
     if (formChildAgeInput && formCharCounter) {
         updateCharCounter();
         formChildAgeInput.addEventListener('input', () => {
+            lastClearedDraft = null;
             updateCharCounter();
             saveFormDraft();
+            updateClearButtonState();
         });
     }
 
-    formAgeChipButtons.forEach(chip => {
+    const chipArray = Array.from(formAgeChipButtons);
+    chipArray.forEach((chip, idx) => {
         chip.addEventListener('click', () => {
-            const isPressed = chip.getAttribute('aria-pressed') === 'true';
-            formAgeChipButtons.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
-            if (!isPressed) {
-                chip.setAttribute('aria-pressed', 'true');
+            lastClearedDraft = null;
+            const isChecked = chip.getAttribute('aria-checked') === 'true';
+            formAgeChipButtons.forEach(btn => btn.setAttribute('aria-checked', 'false'));
+            if (!isChecked) {
+                chip.setAttribute('aria-checked', 'true');
             }
+            syncChipTabIndexes(idx);
             saveFormDraft();
+            updateClearButtonState();
+        });
+
+        chip.addEventListener('keydown', (e) => {
+            if (!chipArray.length) return;
+            let nextIdx = -1;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                nextIdx = (idx + 1) % chipArray.length;
+            } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                nextIdx = (idx - 1 + chipArray.length) % chipArray.length;
+            } else {
+                return;
+            }
+            e.preventDefault();
+            lastClearedDraft = null;
+            const nextChip = chipArray[nextIdx];
+            formAgeChipButtons.forEach(btn => btn.setAttribute('aria-checked', 'false'));
+            nextChip.setAttribute('aria-checked', 'true');
+            syncChipTabIndexes(nextIdx);
+            nextChip.focus();
+            saveFormDraft();
+            updateClearButtonState();
         });
     });
 
@@ -465,7 +578,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: formNameInput ? formNameInput.value.trim() : '',
             phone: formPhoneInput ? formPhoneInput.value.trim() : '',
             email: formEmailInput ? formEmailInput.value.trim() : '',
-            ageRange: getSelectedAgeRange(),
+            ageGroup: getSelectedAgeGroup(),
             message: formChildAgeInput ? formChildAgeInput.value.trim() : ''
         };
     }
@@ -548,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (firstInvalid) {
-            showFormStatus('אנא תקנו את השדות המסומנים לפני השליחה', 'error');
+            showFormStatus('אנא תקנו את השדות המסומנים לפני השליחה', 'error', { skipScroll: true });
             firstInvalid.focus();
             return null;
         }
@@ -567,8 +680,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ].forEach(([input, errorEl]) => {
             if (!input || !errorEl) return;
             input.addEventListener('input', () => {
+                lastClearedDraft = null;
                 clearFieldError(input, errorEl);
                 saveFormDraft();
+                updateClearButtonState();
                 if (!contactForm.querySelector('[aria-invalid="true"]') && formStatus && formStatus.classList.contains('error')) {
                     showFormStatus('', '');
                 }
@@ -578,21 +693,52 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        function restoreClearedDraft() {
+            if (!lastClearedDraft) return;
+            const snapshot = lastClearedDraft;
+            lastClearedDraft = null;
+            if (formNameInput) formNameInput.value = snapshot.name;
+            if (formPhoneInput) formPhoneInput.value = snapshot.phone;
+            if (formEmailInput) formEmailInput.value = snapshot.email;
+            if (formChildAgeInput) formChildAgeInput.value = snapshot.message;
+            setSelectedAgeGroup(snapshot.ageGroup);
+            updateCharCounter();
+            saveFormDraft();
+            updateClearButtonState();
+            showFormStatus('הפרטים שוחזרו.', 'success');
+        }
+
         if (formClearBtn) {
             formClearBtn.addEventListener('click', () => {
+                if (isFormEmpty()) return;
+                lastClearedDraft = {
+                    name: formNameInput ? formNameInput.value : '',
+                    phone: formPhoneInput ? formPhoneInput.value : '',
+                    email: formEmailInput ? formEmailInput.value : '',
+                    ageGroup: getSelectedAgeGroup(),
+                    message: formChildAgeInput ? formChildAgeInput.value : ''
+                };
                 if (formNameInput) formNameInput.value = '';
                 if (formPhoneInput) formPhoneInput.value = '';
                 if (formEmailInput) formEmailInput.value = '';
                 if (formChildAgeInput) formChildAgeInput.value = '';
-                setSelectedAgeRange('');
+                setSelectedAgeGroup('');
                 updateCharCounter();
                 clearAllFieldErrors();
+                updateClearButtonState();
                 try {
                     window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
                 } catch (_) {
                     // Ignore blocked sessionStorage
                 }
-                showFormStatus(getFormCopy('clearedStatusMessage', 'הפרטים נוקו'), 'success');
+                showFormStatus(
+                    getFormCopy('clearedStatusMessage', 'הפרטים נוקו.'),
+                    'success',
+                    {
+                        undoLabel: 'ביטול מחיקה',
+                        onUndo: restoreClearedDraft
+                    }
+                );
             });
         }
     }
@@ -618,6 +764,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         formStatus.appendChild(document.createTextNode(msg));
 
+        if (options.undoLabel && typeof options.onUndo === 'function') {
+            const undoBtn = document.createElement('button');
+            undoBtn.type = 'button';
+            undoBtn.className = 'form-status-undo';
+            undoBtn.textContent = options.undoLabel;
+            undoBtn.addEventListener('click', options.onUndo);
+            formStatus.appendChild(undoBtn);
+        }
+
         if (options.fallbackHref && options.fallbackLabel) {
             formStatus.appendChild(document.createElement('br'));
             const fallbackLink = document.createElement('a');
@@ -634,6 +789,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         formStatus.className = `form-status ${type}`;
+        if (!options.skipScroll && typeof formStatus.scrollIntoView === 'function') {
+            formStatus.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+        }
     }
 
     function buildInquiryText(data) {
@@ -644,8 +802,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (data.name) lines.push(`שם מלא: ${data.name}`);
         if (data.phone) lines.push(`טלפון לחזרה: ${data.phone}`);
         if (data.email) lines.push(`דוא"ל: ${data.email}`);
-        if (data.ageRange) lines.push(`טווח גיל הילד/ה: ${data.ageRange}`);
-        if (data.message) lines.push(`גיל הילד/ה ותמצית הפנייה:\n${data.message}`);
+        if (data.ageGroup) lines.push(`קבוצת גיל: ${data.ageGroup}`);
+        if (data.message) lines.push(`תמצית הפנייה:\n${data.message}`);
         return lines.join('\n');
     }
 
@@ -705,7 +863,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 showFormStatus(
                     getFormCopy(
                         'whatsappStatusMessage',
-                        'נפתחה עבורכם הודעת WhatsApp מוכנה עם הפרטים — יש לעבור לחלון שנפתח וללחוץ על שליחה. הפרטים נשארו בטופס במקרה הצורך.'
+                        'נפתחה עבורכם הודעת וואטסאפ מוכנה עם הפרטים — יש לעבור לחלון שנפתח וללחוץ על שליחה. הפרטים נשארו בטופס במקרה הצורך.'
                     ),
                     'success'
                 );
@@ -713,12 +871,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 showFormStatus(
                     getFormCopy(
                         'whatsappPopupBlockedMessage',
-                        'הדפדפן חסם פתיחת חלון חדש ל-WhatsApp. ניתן ללחוץ על "העתקת פרטי הפנייה" או לפנות ישירות בטלפון/וואטסאפ.'
+                        'הדפדפן חסם פתיחת חלון חדש לוואטסאפ. ניתן ללחוץ על "העתקת הפרטים" או לפנות ישירות בטלפון או בוואטסאפ.'
                     ),
                     'error',
                     {
                         fallbackHref: waUrl,
-                        fallbackLabel: 'פתיחת הודעת WhatsApp בחלון חדש'
+                        fallbackLabel: 'פתיחת הודעת וואטסאפ בחלון חדש'
                     }
                 );
             }
@@ -742,7 +900,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 showFormStatus(
                     getFormCopy(
                         'emailStatusMessage',
-                        'נפתחה טיוטת דוא"ל אל mor.hershkovitz.cbt@gmail.com בתוכנת המייל שלכם — אם תוכנת המייל לא נפתחה אוטומטית, ניתן להעתיק את הפרטים ולשלוח לכתובת זו.'
+                        'ניסינו לפתוח טיוטת דוא"ל בתוכנת המייל שלכם (mor.hershkovitz.cbt@gmail.com). אם חלון המייל לא נפתח, לחצו על "העתקת הפרטים" ושלחו לכתובת זו.'
                     ),
                     'success'
                 );
@@ -755,7 +913,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formCopyBtn.addEventListener('click', async () => {
                 clearAllFieldErrors();
                 const data = collectFormData();
-                if (!data.name && !data.phone && !data.email && !data.ageRange && !data.message) {
+                if (!data.name && !data.phone && !data.email && !data.ageGroup && !data.message) {
                     showFormStatus('אנא מלאו את פרטי הפנייה לפני ההעתקה', 'error');
                     return;
                 }
