@@ -177,8 +177,8 @@ def sync_html():
             return full_tag
         sync_counts["placeholders"] += 1
         escaped = escape(str(val), quote=True)
-        if re.search(r'\bplaceholder=(["\'])(.*?)\1', full_tag):
-            return re.sub(r'placeholder=(["\'])(.*?)\1', f'placeholder="{escaped}"', full_tag)
+        if re.search(r'(?<![\w-])placeholder=(["\'])(.*?)\1', full_tag):
+            return re.sub(r'(?<![\w-])placeholder=(["\'])(.*?)\1', f'placeholder="{escaped}"', full_tag)
         return full_tag[:-1] + f' placeholder="{escaped}">'
 
     html = re.sub(r'<(?:input|textarea)\b[^>]*\bdata-content-placeholder="(?P<key>[^"]+)"[^>]*>', replace_placeholder, html)

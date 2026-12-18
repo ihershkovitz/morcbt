@@ -1158,32 +1158,6 @@ h1, h2, h3, h4 {
   line-height: 1.8;
 }
 
-.credentials-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 10px;
-  background: var(--bg-surface);
-  padding: 20px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-}
-
-.credential-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-main);
-}
-
-.credential-item .icon {
-  color: var(--primary-dark);
-  width: 18px;
-  height: 18px;
-}
-
 /* ==========================================================================
    FAQ Section
    ========================================================================== */
@@ -1827,7 +1801,6 @@ textarea.form-control {
   padding: 3px 0;
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
 }
 
 .footer-nav a span {
@@ -1999,15 +1972,17 @@ textarea.form-control {
   box-shadow: 0 -4px 16px rgba(45, 38, 34, 0.08);
   opacity: 0;
   transform: translateY(100%);
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
 }
 
 .mobile-action-bar.visible {
   opacity: 1;
   transform: translateY(0);
+  visibility: visible;
   pointer-events: auto;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0s;
 }
 
 .mobile-action-inner {
@@ -2430,6 +2405,11 @@ body.header-drawer-mode .main-nav .header-cta-btn {
 
   .mobile-action-inner {
     flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mobile-bar-btn {
+    flex: 1 1 100%;
   }
 
   .footer-nav a {
@@ -2459,9 +2439,14 @@ body.header-drawer-mode .main-nav .header-cta-btn {
   .form-utility-btn,
   .form-status-undo,
   .footer-back-top,
-  .mobile-action-bar,
+  .a11y-dialog-close,
   .faq-chevron {
     transition-duration: 0.001s;
+  }
+
+  .mobile-action-bar,
+  .mobile-action-bar.visible {
+    transition: none;
   }
 
   .brand-link:hover .brand-logo-img,

@@ -38,11 +38,11 @@
       gtag('config', 'G-9ZNG10DN4S');
     </script>
 </head>
-<body>
+<body id="top">
     <a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
 
     <!-- Header Navigation -->
-    <header class="site-header" id="top">
+    <header class="site-header">
         <div class="container">
             <div class="header-inner">
                 <a href="#top" class="brand-link" aria-label="דף הבית של מור הרשקוביץ CBT">
@@ -591,24 +591,24 @@
                         <p data-content="contactSection.form.subtitle">מלאו את הפרטים ובחרו כיצד נוח לכם לשלוח למור — בוואטסאפ, בטיוטת דוא"ל או בהעתקה.</p>
                         
                         <form id="clinicContactForm" novalidate>
-                            <p class="form-required-legend" data-content="contactSection.form.requiredLegend">* שדות חובה</p>
+                            <p class="form-required-legend" data-content="contactSection.form.requiredLegend">* שדה חובה (טלפון לוואטסאפ או דוא"ל לטיוטת מייל)</p>
                             <div class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></div>
 
                             <div class="form-group">
                                 <label for="formName" class="form-label" data-content="contactSection.form.nameLabel">שם מלא *</label>
-                                <input type="text" id="formName" class="form-control" name="name" required autocomplete="name" enterkeyhint="next" data-content-placeholder="לדוגמה: יעל כהן" placeholder="לדוגמה: יעל כהן">
+                                <input type="text" id="formName" class="form-control" name="name" required autocomplete="name" enterkeyhint="next" data-content-placeholder="contactSection.form.namePlaceholder" placeholder="לדוגמה: יעל כהן">
                                 <p class="field-error" id="formNameError" hidden></p>
                             </div>
 
                             <div class="form-group">
                                 <label for="formPhone" class="form-label" data-content="contactSection.form.phoneLabel">טלפון לחזרה *</label>
-                                <input type="tel" id="formPhone" class="form-control" name="phone" required autocomplete="tel" inputmode="tel" dir="ltr" enterkeyhint="next" data-content-placeholder="050-1234567" placeholder="050-1234567">
+                                <input type="tel" id="formPhone" class="form-control" name="phone" required autocomplete="tel" inputmode="tel" dir="ltr" enterkeyhint="next" data-content-placeholder="contactSection.form.phonePlaceholder" placeholder="050-1234567">
                                 <p class="field-error" id="formPhoneError" hidden></p>
                             </div>
 
                             <div class="form-group">
                                 <label for="formEmail" class="form-label" data-content="contactSection.form.emailLabel">דוא"ל (אופציונלי)</label>
-                                <input type="email" id="formEmail" class="form-control" name="email" autocomplete="email" inputmode="email" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" data-content-placeholder="name@example.com" placeholder="name@example.com">
+                                <input type="email" id="formEmail" class="form-control" name="email" autocomplete="email" inputmode="email" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" data-content-placeholder="contactSection.form.emailPlaceholder" placeholder="name@example.com">
                                 <p class="field-error" id="formEmailError" hidden></p>
                             </div>
 
@@ -626,7 +626,7 @@
                                     <label for="formMessage" class="form-label" data-content="contactSection.form.messageLabel">תמצית הפנייה (אופציונלי)</label>
                                     <span class="field-counter" id="formCharCounter" dir="ltr" aria-live="off">0 / 600</span>
                                 </div>
-                                <textarea id="formMessage" class="form-control" name="message" maxlength="600" data-content-placeholder="ספרו בקצרה מה מעסיק אתכם או מה תרצו שנבדוק יחד (ניתן לציין גם גיל מדויק)" placeholder="ספרו בקצרה מה מעסיק אתכם או מה תרצו שנבדוק יחד (ניתן לציין גם גיל מדויק)"></textarea>
+                                <textarea id="formMessage" class="form-control" name="message" maxlength="600" data-content-placeholder="contactSection.form.messagePlaceholder" placeholder="ספרו בקצרה מה מעסיק אתכם או מה תרצו שנבדוק יחד (ניתן לציין גם גיל מדויק)"></textarea>
                             </div>
 
                             <div class="form-actions">

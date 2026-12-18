@@ -413,18 +413,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3b. Mobile Floating Sticky Bar Visibility (hide while hero CTA group is in view)
     const mobileActionBar = document.querySelector('.mobile-action-bar');
     const heroCtaGroup = document.querySelector('.hero-cta-group');
+    const setMobileBarVisible = (visible) => {
+        if (!mobileActionBar) return;
+        mobileActionBar.classList.toggle('visible', visible);
+        mobileActionBar.inert = !visible;
+        mobileActionBar.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    };
 
     if (mobileActionBar && heroCtaGroup && 'IntersectionObserver' in window) {
         const syncMobileBarFallback = () => {
             const rect = heroCtaGroup.getBoundingClientRect();
-            mobileActionBar.classList.toggle('visible', rect.bottom < 64 || window.scrollY > 280);
+            setMobileBarVisible(rect.bottom < 64 || window.scrollY > 280);
         };
         const mobileBarObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    mobileActionBar.classList.remove('visible');
+                    setMobileBarVisible(false);
                 } else if (entry.boundingClientRect.top < 64 || window.scrollY > 200) {
-                    mobileActionBar.classList.add('visible');
+                    setMobileBarVisible(true);
                 }
             });
         }, { threshold: 0.05 });
@@ -433,7 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', syncMobileBarFallback, { passive: true });
         syncMobileBarFallback();
     } else if (mobileActionBar) {
-        mobileActionBar.classList.add('visible');
+        setMobileBarVisible(true);
     }
 
     // 4. Honest Zero-Backend Inquiry Composer (WhatsApp, Email Draft & Copy)
@@ -692,7 +698,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (firstInvalid) {
             showFormStatus('אנא תקנו את השדות המסומנים לפני השליחה', 'error', { skipScroll: true });
-            firstInvalid.focus();
+            firstInvalid.focus({ preventScroll: true });
+            if (formStatus && typeof formStatus.scrollIntoView === 'function') {
+                formStatus.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+            }
             return null;
         }
 
@@ -934,7 +943,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 showFormStatus(
                     getFormCopy(
                         'emailStatusMessage',
-                        'ניסינו לפתוח טיוטת דוא"ל בתוכנת המייל שלכם (mor.hershkovitz.cbt@gmail.com). אם חלון המייל לא נפתח, לחצו על "העתקת הפרטים" ושלחו לכתובת זו.'
+                        'ניסינו לפתוח טיוטת דוא"ל בתוכנת המייל שלכם (\u2066mor.hershkovitz.cbt@gmail.com\u2069). אם חלון המייל לא נפתח, לחצו על "העתקת הפרטים" ושלחו לכתובת זו.'
                     ),
                     'info'
                 );
