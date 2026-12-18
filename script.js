@@ -12,35 +12,44 @@ document.addEventListener('DOMContentLoaded', () => {
             return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined) ? acc[part] : null, obj);
         }
 
-        // Apply text content
+        // Apply text content (skip unchanged DOM writes)
         document.querySelectorAll('[data-content]').forEach(el => {
             const key = el.getAttribute('data-content');
             const val = getNested(content, key);
             if (val !== null && val !== undefined) {
-                el.textContent = val;
+                const textVal = String(val);
+                if (el.textContent !== textVal) {
+                    el.textContent = textVal;
+                }
             }
         });
 
-        // Apply raw HTML content
+        // Apply raw HTML content (skip unchanged DOM writes)
         document.querySelectorAll('[data-content-html]').forEach(el => {
             const key = el.getAttribute('data-content-html');
             const val = getNested(content, key);
             if (val !== null && val !== undefined) {
-                el.innerHTML = val;
+                const htmlVal = String(val);
+                if (el.innerHTML !== htmlVal) {
+                    el.innerHTML = htmlVal;
+                }
             }
         });
 
-        // Apply meta tags
+        // Apply meta tags (skip unchanged DOM writes)
         document.querySelectorAll('[data-content-meta]').forEach(el => {
             const key = el.getAttribute('data-content-meta');
             const val = getNested(content, key);
             if (val !== null && val !== undefined) {
-                el.setAttribute('content', val);
+                const metaVal = String(val);
+                if (el.getAttribute('content') !== metaVal) {
+                    el.setAttribute('content', metaVal);
+                }
             }
         });
 
         // Document Title
-        if (content.meta && content.meta.title) {
+        if (content.meta && content.meta.title && document.title !== content.meta.title) {
             document.title = content.meta.title;
         }
 
@@ -49,35 +58,59 @@ document.addEventListener('DOMContentLoaded', () => {
             const digits = content.contact.phoneRaw.replace(/\D/g, '');
             const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(content.contact.whatsappGreeting)}`;
             document.querySelectorAll('[data-content-wa]').forEach(el => {
-                el.setAttribute('href', waUrl);
+                if (el.getAttribute('href') !== waUrl) {
+                    el.setAttribute('href', waUrl);
+                }
             });
         }
 
         // Phone URLs
         if (content.contact && content.contact.phoneRaw) {
+            const telHref = `tel:${content.contact.phoneRaw}`;
             document.querySelectorAll('[data-content-phone]').forEach(el => {
-                el.setAttribute('href', `tel:${content.contact.phoneRaw}`);
+                if (el.getAttribute('href') !== telHref) {
+                    el.setAttribute('href', telHref);
+                }
             });
         }
 
         // Email URLs
         if (content.contact && content.contact.email) {
+            const mailHref = `mailto:${content.contact.email}`;
             document.querySelectorAll('[data-content-email]').forEach(el => {
-                el.setAttribute('href', `mailto:${content.contact.email}`);
+                if (el.getAttribute('href') !== mailHref) {
+                    el.setAttribute('href', mailHref);
+                }
             });
         }
 
-        // Form Placeholders
+        // Form Placeholders & Age Chip Options
         if (content.contactSection && content.contactSection.form) {
             const f = content.contactSection.form;
             const nameInput = document.getElementById('formName');
             const phoneInput = document.getElementById('formPhone');
             const emailInput = document.getElementById('formEmail');
             const msgInput = document.getElementById('formChildAge');
-            if (nameInput && f.namePlaceholder) nameInput.placeholder = f.namePlaceholder;
-            if (phoneInput && f.phonePlaceholder) phoneInput.placeholder = f.phonePlaceholder;
-            if (emailInput && f.emailPlaceholder) emailInput.placeholder = f.emailPlaceholder;
-            if (msgInput && f.messagePlaceholder) msgInput.placeholder = f.messagePlaceholder;
+            if (nameInput && f.namePlaceholder && nameInput.placeholder !== f.namePlaceholder) {
+                nameInput.placeholder = f.namePlaceholder;
+            }
+            if (phoneInput && f.phonePlaceholder && phoneInput.placeholder !== f.phonePlaceholder) {
+                phoneInput.placeholder = f.phonePlaceholder;
+            }
+            if (emailInput && f.emailPlaceholder && emailInput.placeholder !== f.emailPlaceholder) {
+                emailInput.placeholder = f.emailPlaceholder;
+            }
+            if (msgInput && f.messagePlaceholder && msgInput.placeholder !== f.messagePlaceholder) {
+                msgInput.placeholder = f.messagePlaceholder;
+            }
+            if (Array.isArray(f.ageOptions)) {
+                document.querySelectorAll('#formAgeChips .age-chip').forEach((chip, idx) => {
+                    const optVal = f.ageOptions[idx];
+                    if (optVal && chip.getAttribute('data-age-range') !== optVal) {
+                        chip.setAttribute('data-age-range', optVal);
+                    }
+                });
+            }
         }
     }
 
@@ -88,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Mobile Navigation Menu Toggle
     const mobileToggle = document.getElementById('mobileMenuToggle');
     const mainNav = document.getElementById('mainNav');
+    const navBackdrop = document.getElementById('navBackdrop');
     const navLinks = document.querySelectorAll('.nav-link');
     const headerCtaBtn = mainNav ? mainNav.querySelector('.header-cta-btn') : null;
 
@@ -97,6 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function openMobileMenu() {
         if (!mobileToggle || !mainNav) return;
         mainNav.classList.add('open');
+        if (navBackdrop) navBackdrop.hidden = false;
         mobileToggle.setAttribute('aria-expanded', 'true');
         mobileToggle.setAttribute('aria-label', 'סגירת תפריט ניווט');
         mobileToggle.innerHTML = MENU_ICON_CLOSE;
@@ -105,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeMobileMenu({ returnFocus = false } = {}) {
         if (!mobileToggle || !mainNav || !mainNav.classList.contains('open')) return;
         mainNav.classList.remove('open');
+        if (navBackdrop) navBackdrop.hidden = true;
         mobileToggle.setAttribute('aria-expanded', 'false');
         mobileToggle.setAttribute('aria-label', 'פתיחת תפריט ניווט');
         mobileToggle.innerHTML = MENU_ICON_OPEN;
@@ -122,13 +158,33 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Close mobile menu when clicking any nav link or header CTA
+        // Close mobile menu when clicking any nav link, header CTA, or backdrop scrim
         navLinks.forEach(link => {
             link.addEventListener('click', () => closeMobileMenu());
         });
         if (headerCtaBtn) {
             headerCtaBtn.addEventListener('click', () => closeMobileMenu());
         }
+        if (navBackdrop) {
+            navBackdrop.addEventListener('click', () => closeMobileMenu());
+        }
+
+        // Close mobile menu when keyboard focus leaves both nav drawer and toggle button
+        const handleMenuFocusOut = (e) => {
+            if (!mainNav.classList.contains('open')) return;
+            const nextTarget = e.relatedTarget || document.activeElement;
+            if (!nextTarget || (!mainNav.contains(nextTarget) && !mobileToggle.contains(nextTarget))) {
+                window.requestAnimationFrame(() => {
+                    if (!mainNav.classList.contains('open')) return;
+                    const active = document.activeElement;
+                    if (!mainNav.contains(active) && !mobileToggle.contains(active)) {
+                        closeMobileMenu();
+                    }
+                });
+            }
+        };
+        mainNav.addEventListener('focusout', handleMenuFocusOut);
+        mobileToggle.addEventListener('focusout', handleMenuFocusOut);
 
         // Close mobile menu on Escape or outside click
         document.addEventListener('keydown', (e) => {
@@ -150,29 +206,86 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    // 2. Active Navigation Link on Scroll (ScrollSpy)
-    const sections = document.querySelectorAll('section[id]');
-    
-    function updateActiveNavLink() {
-        const scrollY = window.pageYOffset;
+    // 2. Active Navigation Link on Scroll (IntersectionObserver + bottom guard)
+    const navTargetSections = Array.from(navLinks)
+        .map(link => {
+            const href = link.getAttribute('href');
+            if (!href || !href.startsWith('#')) return null;
+            return document.getElementById(href.slice(1));
+        })
+        .filter(Boolean);
+    const intersectingSections = new Set();
 
-        sections.forEach(section => {
-            const sectionHeight = section.offsetHeight;
-            const sectionTop = section.offsetTop - 100;
-            const sectionId = section.getAttribute('id');
-            const correspondingLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
-
-            if (correspondingLink) {
-                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                    correspondingLink.classList.add('active');
-                } else {
-                    correspondingLink.classList.remove('active');
-                }
+    function setActiveNavLink(activeId) {
+        navLinks.forEach(link => {
+            const isMatch = Boolean(activeId && link.getAttribute('href') === `#${activeId}`);
+            link.classList.toggle('active', isMatch);
+            if (isMatch) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
             }
         });
     }
 
-    window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+    function syncActiveNavSection() {
+        if (!navTargetSections.length) return;
+
+        const docHeight = document.documentElement.scrollHeight;
+        if (window.innerHeight + window.scrollY >= docHeight - 48) {
+            setActiveNavLink('contact');
+            return;
+        }
+
+        if (intersectingSections.size > 0) {
+            let bestSection = null;
+            let bestDistance = Infinity;
+            intersectingSections.forEach(section => {
+                const dist = Math.abs(section.getBoundingClientRect().top - 120);
+                if (dist < bestDistance) {
+                    bestDistance = dist;
+                    bestSection = section;
+                }
+            });
+            if (bestSection) {
+                setActiveNavLink(bestSection.id);
+                return;
+            }
+        }
+
+        // Initial/fallback geometry check when no observed band matches
+        let activeSection = null;
+        for (const section of navTargetSections) {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= 160 && rect.bottom > 160) {
+                activeSection = section;
+            }
+        }
+        setActiveNavLink(activeSection ? activeSection.id : null);
+    }
+
+    if (navTargetSections.length && 'IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    intersectingSections.add(entry.target);
+                } else {
+                    intersectingSections.delete(entry.target);
+                }
+            });
+            syncActiveNavSection();
+        }, {
+            rootMargin: '-96px 0px -45% 0px',
+            threshold: [0, 0.15, 0.4]
+        });
+
+        navTargetSections.forEach(section => navObserver.observe(section));
+        window.addEventListener('scroll', syncActiveNavSection, { passive: true });
+        syncActiveNavSection();
+    } else if (navTargetSections.length) {
+        window.addEventListener('scroll', syncActiveNavSection, { passive: true });
+        syncActiveNavSection();
+    }
 
     // 3. FAQ Accordion Interaction (uncapped Grid animation + hidden state)
     const faqItems = document.querySelectorAll('.faq-item');
@@ -228,14 +341,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (button) {
             button.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
-
-                // Close other open accordion items for clean single-focus UX
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item && otherItem.classList.contains('active')) {
-                        closeFaqItem(otherItem);
-                    }
-                });
-
                 if (isActive) {
                     closeFaqItem(item);
                 } else {
@@ -250,6 +355,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const formStatus = document.getElementById('formStatus');
     const formEmailBtn = document.getElementById('formEmailBtn');
     const formCopyBtn = document.getElementById('formCopyBtn');
+    const formClearBtn = document.getElementById('formClearBtn');
+    const formAgeChipButtons = document.querySelectorAll('#formAgeChips .age-chip');
     const formNameInput = document.getElementById('formName');
     const formPhoneInput = document.getElementById('formPhone');
     const formEmailInput = document.getElementById('formEmail');
@@ -258,6 +365,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const formNameError = document.getElementById('formNameError');
     const formPhoneError = document.getElementById('formPhoneError');
     const formEmailError = document.getElementById('formEmailError');
+    const DRAFT_STORAGE_KEY = 'morcbt_inquiry_draft_v1';
+    const PHONE_REGEX = /^0(5\d|7\d|[23489])\d{7}$/;
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     function updateCharCounter() {
         if (!formChildAgeInput || !formCharCounter) return;
@@ -265,10 +375,80 @@ document.addEventListener('DOMContentLoaded', () => {
         formCharCounter.textContent = `${formChildAgeInput.value.length} / ${maxLen}`;
     }
 
+    function getSelectedAgeRange() {
+        for (const chip of formAgeChipButtons) {
+            if (chip.getAttribute('aria-pressed') === 'true') {
+                return chip.getAttribute('data-age-range') || chip.textContent.trim();
+            }
+        }
+        return '';
+    }
+
+    function setSelectedAgeRange(ageRange) {
+        formAgeChipButtons.forEach(chip => {
+            const chipVal = chip.getAttribute('data-age-range') || chip.textContent.trim();
+            chip.setAttribute('aria-pressed', Boolean(ageRange && chipVal === ageRange) ? 'true' : 'false');
+        });
+    }
+
+    function saveFormDraft() {
+        try {
+            const draft = {
+                name: formNameInput ? formNameInput.value : '',
+                phone: formPhoneInput ? formPhoneInput.value : '',
+                email: formEmailInput ? formEmailInput.value : '',
+                ageRange: getSelectedAgeRange(),
+                message: formChildAgeInput ? formChildAgeInput.value : ''
+            };
+            const hasContent = Boolean(draft.name || draft.phone || draft.email || draft.ageRange || draft.message);
+            if (!hasContent) {
+                window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+            } else {
+                window.sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+            }
+        } catch (_) {
+            // sessionStorage unavailable in restricted browsing contexts
+        }
+    }
+
+    function restoreFormDraft() {
+        try {
+            const raw = window.sessionStorage.getItem(DRAFT_STORAGE_KEY);
+            if (!raw) return;
+            const draft = JSON.parse(raw);
+            if (!draft || typeof draft !== 'object') return;
+            if (formNameInput && typeof draft.name === 'string') formNameInput.value = draft.name;
+            if (formPhoneInput && typeof draft.phone === 'string') formPhoneInput.value = draft.phone;
+            if (formEmailInput && typeof draft.email === 'string') formEmailInput.value = draft.email;
+            if (formChildAgeInput && typeof draft.message === 'string') formChildAgeInput.value = draft.message;
+            if (typeof draft.ageRange === 'string') setSelectedAgeRange(draft.ageRange);
+        } catch (_) {
+            // Ignore malformed or blocked sessionStorage
+        }
+    }
+
+    if (contactForm) {
+        restoreFormDraft();
+    }
+
     if (formChildAgeInput && formCharCounter) {
         updateCharCounter();
-        formChildAgeInput.addEventListener('input', updateCharCounter);
+        formChildAgeInput.addEventListener('input', () => {
+            updateCharCounter();
+            saveFormDraft();
+        });
     }
+
+    formAgeChipButtons.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const isPressed = chip.getAttribute('aria-pressed') === 'true';
+            formAgeChipButtons.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+            if (!isPressed) {
+                chip.setAttribute('aria-pressed', 'true');
+            }
+            saveFormDraft();
+        });
+    });
 
     function getFormCopy(key, fallback) {
         if (typeof SITE_CONTENT !== 'undefined' &&
@@ -285,6 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: formNameInput ? formNameInput.value.trim() : '',
             phone: formPhoneInput ? formPhoneInput.value.trim() : '',
             email: formEmailInput ? formEmailInput.value.trim() : '',
+            ageRange: getSelectedAgeRange(),
             message: formChildAgeInput ? formChildAgeInput.value.trim() : ''
         };
     }
@@ -326,6 +507,24 @@ document.addEventListener('DOMContentLoaded', () => {
         clearFieldError(formEmailInput, formEmailError);
     }
 
+    function validateSingleFieldOnBlur(input, errorEl) {
+        if (!input || !errorEl) return;
+        const val = input.value.trim();
+        if (!val) {
+            clearFieldError(input, errorEl);
+            return;
+        }
+        if (input === formNameInput && val.length < 2) {
+            setFieldError(formNameInput, formNameError, 'אנא הזינו שם מלא (לפחות 2 תווים)');
+        } else if (input === formPhoneInput && !PHONE_REGEX.test(normalizeIsraeliPhone(val))) {
+            setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 052-3367127 או ‎+972 52-336-7127)');
+        } else if (input === formEmailInput && !EMAIL_REGEX.test(val)) {
+            setFieldError(formEmailInput, formEmailError, 'אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק');
+        } else {
+            clearFieldError(input, errorEl);
+        }
+    }
+
     function validateContactForm() {
         clearAllFieldErrors();
 
@@ -338,18 +537,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const normalizedPhone = normalizeIsraeliPhone(data.phone);
-        const phoneRegex = /^0(5\d|7\d|[23489])\d{7}$/;
-        if (!phoneRegex.test(normalizedPhone)) {
+        if (!PHONE_REGEX.test(normalizedPhone)) {
             setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 052-3367127 או ‎+972 52-336-7127)');
             firstInvalid = firstInvalid || formPhoneInput;
         }
 
-        if (data.email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(data.email)) {
-                setFieldError(formEmailInput, formEmailError, 'אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק');
-                firstInvalid = firstInvalid || formEmailInput;
-            }
+        if (data.email && !EMAIL_REGEX.test(data.email)) {
+            setFieldError(formEmailInput, formEmailError, 'אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק');
+            firstInvalid = firstInvalid || formEmailInput;
         }
 
         if (firstInvalid) {
@@ -373,11 +568,33 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!input || !errorEl) return;
             input.addEventListener('input', () => {
                 clearFieldError(input, errorEl);
+                saveFormDraft();
                 if (!contactForm.querySelector('[aria-invalid="true"]') && formStatus && formStatus.classList.contains('error')) {
                     showFormStatus('', '');
                 }
             });
+            input.addEventListener('blur', () => {
+                validateSingleFieldOnBlur(input, errorEl);
+            });
         });
+
+        if (formClearBtn) {
+            formClearBtn.addEventListener('click', () => {
+                if (formNameInput) formNameInput.value = '';
+                if (formPhoneInput) formPhoneInput.value = '';
+                if (formEmailInput) formEmailInput.value = '';
+                if (formChildAgeInput) formChildAgeInput.value = '';
+                setSelectedAgeRange('');
+                updateCharCounter();
+                clearAllFieldErrors();
+                try {
+                    window.sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+                } catch (_) {
+                    // Ignore blocked sessionStorage
+                }
+                showFormStatus(getFormCopy('clearedStatusMessage', 'הפרטים נוקו'), 'success');
+            });
+        }
     }
 
     function showFormStatus(msg, type, options = {}) {
@@ -409,6 +626,10 @@ document.addEventListener('DOMContentLoaded', () => {
             fallbackLink.rel = 'noopener noreferrer';
             fallbackLink.className = 'form-status-link';
             fallbackLink.textContent = options.fallbackLabel;
+            const srHint = document.createElement('span');
+            srHint.className = 'sr-only';
+            srHint.textContent = ' (נפתח בחלון חדש)';
+            fallbackLink.appendChild(srHint);
             formStatus.appendChild(fallbackLink);
         }
 
@@ -423,6 +644,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (data.name) lines.push(`שם מלא: ${data.name}`);
         if (data.phone) lines.push(`טלפון לחזרה: ${data.phone}`);
         if (data.email) lines.push(`דוא"ל: ${data.email}`);
+        if (data.ageRange) lines.push(`טווח גיל הילד/ה: ${data.ageRange}`);
         if (data.message) lines.push(`גיל הילד/ה ותמצית הפנייה:\n${data.message}`);
         return lines.join('\n');
     }
@@ -533,7 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formCopyBtn.addEventListener('click', async () => {
                 clearAllFieldErrors();
                 const data = collectFormData();
-                if (!data.name && !data.phone && !data.email && !data.message) {
+                if (!data.name && !data.phone && !data.email && !data.ageRange && !data.message) {
                     showFormStatus('אנא מלאו את פרטי הפנייה לפני ההעתקה', 'error');
                     return;
                 }
