@@ -410,6 +410,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // 3b. Mobile Floating Sticky Bar Visibility (hide while hero CTA group is in view)
+    const mobileActionBar = document.querySelector('.mobile-action-bar');
+    const heroCtaGroup = document.querySelector('.hero-cta-group');
+
+    if (mobileActionBar && heroCtaGroup && 'IntersectionObserver' in window) {
+        const syncMobileBarFallback = () => {
+            const rect = heroCtaGroup.getBoundingClientRect();
+            mobileActionBar.classList.toggle('visible', rect.bottom < 64 || window.scrollY > 280);
+        };
+        const mobileBarObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    mobileActionBar.classList.remove('visible');
+                } else if (entry.boundingClientRect.top < 64 || window.scrollY > 200) {
+                    mobileActionBar.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.05 });
+
+        mobileBarObserver.observe(heroCtaGroup);
+        window.addEventListener('scroll', syncMobileBarFallback, { passive: true });
+        syncMobileBarFallback();
+    } else if (mobileActionBar) {
+        mobileActionBar.classList.add('visible');
+    }
+
     // 4. Honest Zero-Backend Inquiry Composer (WhatsApp, Email Draft & Copy)
     const contactForm = document.getElementById('clinicContactForm');
     const formStatus = document.getElementById('formStatus');
@@ -629,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function validateContactForm() {
+    function validateContactForm({ requirePhone = true, requireReachableChannel = false } = {}) {
         clearAllFieldErrors();
 
         const data = collectFormData();
@@ -641,13 +667,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const normalizedPhone = normalizeIsraeliPhone(data.phone);
-        if (!PHONE_REGEX.test(normalizedPhone)) {
+        const hasValidPhone = Boolean(data.phone && PHONE_REGEX.test(normalizedPhone));
+        const hasValidEmail = Boolean(data.email && EMAIL_REGEX.test(data.email));
+
+        if (requirePhone) {
+            if (!hasValidPhone) {
+                setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 050-1234567 או ‎+972 50-123-4567)');
+                firstInvalid = firstInvalid || formPhoneInput;
+            }
+        } else if (data.phone && !hasValidPhone) {
             setFieldError(formPhoneInput, formPhoneError, 'אנא הזינו מספר טלפון ישראלי תקין (לדוגמה: 050-1234567 או ‎+972 50-123-4567)');
             firstInvalid = firstInvalid || formPhoneInput;
         }
 
-        if (data.email && !EMAIL_REGEX.test(data.email)) {
+        if (data.email && !hasValidEmail) {
             setFieldError(formEmailInput, formEmailError, 'אנא הזינו כתובת דוא"ל תקינה או השאירו את השדה ריק');
+            firstInvalid = firstInvalid || formEmailInput;
+        }
+
+        if (requireReachableChannel && !hasValidPhone && !hasValidEmail) {
+            setFieldError(formEmailInput, formEmailError, 'אנא הזינו כתובת דוא"ל תקינה או מספר טלפון לחזרה');
             firstInvalid = firstInvalid || formEmailInput;
         }
 
@@ -696,7 +735,10 @@ document.addEventListener('DOMContentLoaded', () => {
             updateCharCounter();
             saveFormDraft();
             updateClearButtonState();
-            showFormStatus('הפרטים שוחזרו.', 'success');
+            showFormStatus('הפרטים שוחזרו.', 'info', { skipScroll: true });
+            if (formStatus && typeof formStatus.focus === 'function') {
+                formStatus.focus({ preventScroll: true });
+            }
         }
 
         if (formClearBtn) {
@@ -724,7 +766,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 showFormStatus(
                     getFormCopy('clearedStatusMessage', 'הפרטים נוקו.'),
-                    'success',
+                    'info',
                     {
                         undoLabel: 'ביטול מחיקה',
                         onUndo: restoreClearedDraft
@@ -877,7 +919,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Secondary action: open pre-filled email draft without resetting inputs
         if (formEmailBtn) {
             formEmailBtn.addEventListener('click', () => {
-                const data = validateContactForm();
+                const data = validateContactForm({ requirePhone: false, requireReachableChannel: true });
                 if (!data) return;
 
                 const clinicEmail = (typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT.contact && SITE_CONTENT.contact.email)
@@ -894,7 +936,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         'emailStatusMessage',
                         'ניסינו לפתוח טיוטת דוא"ל בתוכנת המייל שלכם (mor.hershkovitz.cbt@gmail.com). אם חלון המייל לא נפתח, לחצו על "העתקת הפרטים" ושלחו לכתובת זו.'
                     ),
-                    'success'
+                    'info'
                 );
                 window.location.href = mailtoUrl;
             });

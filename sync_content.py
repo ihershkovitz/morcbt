@@ -88,6 +88,8 @@ def sync_html():
         "text": 0,
         "html": 0,
         "meta": 0,
+        "placeholders": 0,
+        "attrs": 0,
         "wa_links": 0,
         "phone_links": 0,
         "email_links": 0
@@ -166,6 +168,34 @@ def sync_html():
 
     html = re.sub(r'<a\b[^>]*\bdata-content-email\b[^>]*>', replace_email_link, html)
 
+    # 7. Update form placeholders: elements with data-content-placeholder="KEY"
+    def replace_placeholder(match):
+        full_tag = match.group(0)
+        key_path = match.group("key")
+        val = get_nested(content, key_path)
+        if val is None:
+            return full_tag
+        sync_counts["placeholders"] += 1
+        escaped = escape(str(val), quote=True)
+        if re.search(r'\bplaceholder=(["\'])(.*?)\1', full_tag):
+            return re.sub(r'placeholder=(["\'])(.*?)\1', f'placeholder="{escaped}"', full_tag)
+        return full_tag[:-1] + f' placeholder="{escaped}">'
+
+    html = re.sub(r'<(?:input|textarea)\b[^>]*\bdata-content-placeholder="(?P<key>[^"]+)"[^>]*>', replace_placeholder, html)
+
+    # 8. Update age chip data-age-range attribute: buttons with data-content-age="KEY"
+    def replace_age_attr(match):
+        full_tag = match.group(0)
+        key_path = match.group("key")
+        val = get_nested(content, key_path)
+        if val is None:
+            return full_tag
+        sync_counts["attrs"] += 1
+        escaped = escape(str(val), quote=True)
+        return re.sub(r'data-age-range=(["\'])(.*?)\1', f'data-age-range="{escaped}"', full_tag)
+
+    html = re.sub(r'<button\b[^>]*\bdata-content-age="(?P<key>[^"]+)"[^>]*>', replace_age_attr, html)
+
     # Write back updated HTML
     with open(HTML_FILE, "w", encoding="utf-8") as f:
         f.write(html)
@@ -176,6 +206,8 @@ def sync_html():
     print(f" • Text elements synchronized:  {sync_counts['text']}")
     print(f" • HTML blocks synchronized:   {sync_counts['html']}")
     print(f" • Meta & SEO tags updated:    {sync_counts['meta']}")
+    print(f" • Placeholders updated:       {sync_counts['placeholders']}")
+    print(f" • Attributes synchronized:    {sync_counts['attrs']}")
     print(f" • WhatsApp links updated:     {sync_counts['wa_links']}")
     print(f" • Phone links updated:        {sync_counts['phone_links']}")
     print(f" • Email links updated:        {sync_counts['email_links']}")
