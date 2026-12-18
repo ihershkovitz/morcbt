@@ -640,6 +640,7 @@
 
             <div class="footer-bottom">
                 <p data-content="footer.copyright">© כל הזכויות שמורות למור הרשקוביץ – פסיכותרפיה CBT לילדים ונוער.</p>
+                <button type="button" class="footer-a11y-btn" id="a11yStatementBtn" data-content="footer.accessibilityButton">הצהרת נגישות</button>
             </div>
         </div>
     </footer>
@@ -657,6 +658,42 @@
             </a>
         </div>
     </aside>
+
+    <!-- Israeli IS 5568 Accessibility Statement Dialog -->
+    <dialog id="accessibilityDialog" class="a11y-dialog" aria-labelledby="a11yDialogTitle">
+        <div class="a11y-dialog-inner">
+            <button type="button" class="a11y-dialog-close" id="closeA11yDialog" aria-label="סגירת הצהרת נגישות">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <h2 id="a11yDialogTitle" data-content="accessibilityStatement.title">הצהרת נגישות</h2>
+            <p class="a11y-dialog-intro" data-content="accessibilityStatement.intro">קליניקת מור הרשקוביץ פועלת להנגשת האתר (mor-cbt.com) ושירותי הקליניקה לכלל המבקרים, בהתאם לתקן הישראלי ת"י 5568 ולהנחיות WCAG 2.0 ברמה AA.</p>
+
+            <h3 data-content="accessibilityStatement.featuresTitle">התאמות הנגישות המרכזיות באתר</h3>
+            <ul class="a11y-dialog-list">
+                <li data-content="accessibilityStatement.features.0">תמיכה מלאה בניווט מקלדת (Tab, Shift+Tab, Enter, Space ו-Escape), סימון מיקוד ברור וקישור דילוג ישיר לתוכן הראשי.</li>
+                <li data-content="accessibilityStatement.features.1">מבנה כותרות היררכי, תגיות סמנטיות, התאמות ARIA לתפריט ולשאלות הנפוצות, והודעות מצב נגישות בטופס הפנייה.</li>
+                <li data-content="accessibilityStatement.features.2">ניגודיות צבעים מותאמת לטקסטים, לכפתורים ולגבולות פקדים, לצד עבודה מלאה בעברית מימין לשמאל (RTL).</li>
+                <li data-content="accessibilityStatement.features.3">שמירה על קריאות, גלילה וניווט ללא גלישה אופקית גם בהגדלת תצוגה וטקסט עד 200%.</li>
+            </ul>
+
+            <h3 data-content="accessibilityStatement.clinicAccessTitle">נגישות פיזית בקליניקה (דרך הים, גני תקווה)</h3>
+            <p data-content="accessibilityStatement.clinicAccess">המפגשים מתקיימים פרונטלית בקליניקה בגני תקווה. לתיאום והתאמות נגישות או חניה לקראת הגעתכם, אנא ציינו זאת מראש בעת תיאום שיחת ההיכרות.</p>
+
+            <h3 data-content="accessibilityStatement.contactTitle">פנייה בנושאי נגישות</h3>
+            <p data-content="accessibilityStatement.contactIntro">אם נתקלתם בקושי בגלישה או שיש צורך בהתאמת נגישות, אשמח לסייע ישירות:</p>
+            <ul class="a11y-dialog-contact">
+                <li>
+                    <strong data-content="accessibilityStatement.phoneLabel">טלפון:</strong>
+                    <a href="tel:+972523367127" data-content-phone data-content="contact.phone">052-336-7127</a>
+                </li>
+                <li>
+                    <strong data-content="accessibilityStatement.emailLabel">דוא"ל:</strong>
+                    <a href="mailto:mor.hershkovitz.cbt@gmail.com" data-content-email data-content="contact.email">mor.hershkovitz.cbt@gmail.com</a>
+                </li>
+            </ul>
+            <p class="a11y-dialog-updated" data-content="accessibilityStatement.lastUpdated">עדכון אחרון של הצהרת הנגישות: דצמבר 2026</p>
+        </div>
+    </dialog>
 
     <script src="content.js"></script>
     <script src="script.js"></script>

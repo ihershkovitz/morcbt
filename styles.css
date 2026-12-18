@@ -49,6 +49,7 @@
   --text-light: #FFFFFF;
 
   --border-color: #E8E0D5;
+  --border-control: #8A7F76;        /* WCAG 1.4.11 UI border contrast (3.91:1 on #FFF, 3.65:1 on #FAF7F2) */
   --border-focus: #8F4C30;
 
   /* Radii */
@@ -80,7 +81,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   font-size: 16px;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
 }
 
 body {
@@ -186,6 +192,7 @@ h1, h2, h3, h4 {
 
 .brand-link {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 14px;
   text-decoration: none;
@@ -293,6 +300,7 @@ h1, h2, h3, h4 {
 
 .mobile-toggle {
   display: none;
+  flex-shrink: 0;
   font-size: 24px;
   color: var(--text-main);
   padding: 8px;
@@ -421,7 +429,7 @@ h1, h2, h3, h4 {
   gap: 10px;
   background-color: var(--bg-surface);
   color: var(--text-main);
-  border: 2px solid var(--border-color);
+  border: 2px solid var(--border-control);
   padding: 14px 24px;
   border-radius: var(--radius-full);
   font-size: 1.05rem;
@@ -900,7 +908,7 @@ h1, h2, h3, h4 {
   padding: 12px;
   background: var(--bg-surface);
   box-shadow: var(--shadow-lg);
-  border: 2px solid var(--border-color);
+  border: 2px solid var(--border-control);
   position: relative;
 }
 
@@ -1203,7 +1211,7 @@ h1, h2, h3, h4 {
 .form-control {
   width: 100%;
   padding: 13px 16px;
-  border: 1.5px solid var(--border-color);
+  border: 1.5px solid var(--border-control);
   border-radius: var(--radius-sm);
   background: var(--bg-page);
   color: var(--text-main);
@@ -1298,7 +1306,7 @@ textarea.form-control {
   padding: 11px 14px;
   background: var(--bg-surface);
   color: var(--text-main);
-  border: 1.5px solid var(--border-color);
+  border: 1.5px solid var(--border-control);
   border-radius: var(--radius-sm);
   font-size: 0.925rem;
   font-weight: 600;
@@ -1330,24 +1338,40 @@ textarea.form-control {
 }
 
 .form-status {
+  display: block;
   margin-top: 16px;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.95rem;
   line-height: 1.55;
   text-align: center;
-  display: none;
+}
+
+.form-status:empty {
+  display: block;
+  padding: 0;
+  margin-top: 0;
+  border-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.form-status-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .form-status.success {
-  display: block;
   background: var(--sage-light);
   color: var(--sage);
   border: 1px solid var(--sage-border);
 }
 
 .form-status.error {
-  display: block;
   background: var(--error-bg);
   color: var(--error-text);
   border: 1px solid var(--error-border);
@@ -1426,6 +1450,128 @@ textarea.form-control {
   text-align: center;
   font-size: 0.875rem;
   color: var(--footer-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+}
+
+.footer-a11y-btn {
+  color: var(--footer-link);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s ease;
+}
+
+.footer-a11y-btn:hover {
+  color: var(--footer-accent);
+}
+
+/* ==========================================================================
+   Accessibility Statement Dialog (IS 5568)
+   ========================================================================== */
+.a11y-dialog {
+  margin: auto;
+  max-width: 620px;
+  width: calc(100% - 32px);
+  max-height: 88vh;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+  padding: 0;
+  direction: rtl;
+}
+
+.a11y-dialog::backdrop {
+  background: rgba(35, 30, 27, 0.58);
+}
+
+.a11y-dialog-inner {
+  position: relative;
+  padding: 28px 28px 24px;
+  overflow-y: auto;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a11y-dialog-close {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.a11y-dialog-close:hover {
+  background: var(--primary-dark);
+  color: var(--text-light);
+}
+
+.a11y-dialog h2 {
+  font-size: 1.5rem;
+  color: var(--text-main);
+  padding-inline-end: 48px;
+}
+
+.a11y-dialog h3 {
+  font-size: 1.05rem;
+  color: var(--primary-dark);
+  margin-top: 4px;
+}
+
+.a11y-dialog p,
+.a11y-dialog li {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.a11y-dialog-list,
+.a11y-dialog-contact {
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a11y-dialog-contact {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.a11y-dialog-contact a {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.a11y-dialog-updated {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+  margin-top: 4px;
 }
 
 /* ==========================================================================
@@ -1453,18 +1599,21 @@ textarea.form-control {
 }
 
 .mobile-bar-btn {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 14px;
-  min-height: 48px;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.75rem;
+  min-height: 3rem;
   border-radius: var(--radius-full);
   font-size: 0.95rem;
   font-weight: 600;
+  line-height: 1.25;
   text-decoration: none;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .mobile-bar-btn.wa {
@@ -1492,7 +1641,7 @@ textarea.form-control {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .mobile-toggle {
     display: inline-flex;
     align-items: center;
@@ -1574,8 +1723,12 @@ textarea.form-control {
 }
 
 @media (max-width: 640px) {
+  html {
+    scroll-padding-bottom: 6.5rem;
+  }
+
   body {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   /* Hide redundant hero buttons on mobile phones since sticky bottom bar handles WhatsApp & Call */
@@ -1619,5 +1772,46 @@ textarea.form-control {
 
   .contact-form-card {
     padding: 24px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  a,
+  button,
+  .site-header,
+  .brand-logo-img,
+  .nav-link::after,
+  .header-cta-btn,
+  .btn-primary-wa,
+  .btn-secondary-phone,
+  .trust-item,
+  .specialty-card,
+  .specialty-card::before,
+  .specialty-icon-wrap,
+  .process-card,
+  .contact-channel-item,
+  .form-control,
+  .form-submit-btn,
+  .form-secondary-btn,
+  .faq-chevron {
+    transition-duration: 0.001s;
+  }
+
+  .brand-link:hover .brand-logo-img,
+  .header-cta-btn:hover,
+  .btn-primary-wa:hover,
+  .btn-secondary-phone:hover,
+  .specialty-card:hover,
+  .specialty-card:hover .specialty-icon-wrap,
+  .process-card:hover,
+  .contact-channel-item:hover,
+  .form-submit-btn:hover,
+  .form-secondary-btn:hover {
+    transform: none;
   }
 }

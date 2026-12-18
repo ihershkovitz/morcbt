@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 960 && mainNav.classList.contains('open')) {
+            if (!window.matchMedia('(max-width: 60em)').matches && mainNav.classList.contains('open')) {
                 closeMobileMenu();
             }
         }, { passive: true });
@@ -344,8 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (formStatus && formStatus.classList.contains('error')) {
-            formStatus.textContent = '';
-            formStatus.className = 'form-status';
+            showFormStatus('', '');
         }
         return data;
     }
@@ -360,16 +359,44 @@ document.addEventListener('DOMContentLoaded', () => {
             input.addEventListener('input', () => {
                 clearFieldError(input, errorEl);
                 if (!contactForm.querySelector('[aria-invalid="true"]') && formStatus && formStatus.classList.contains('error')) {
-                    formStatus.textContent = '';
-                    formStatus.className = 'form-status';
+                    showFormStatus('', '');
                 }
             });
         });
     }
 
-    function showFormStatus(msg, type) {
+    function showFormStatus(msg, type, options = {}) {
         if (!formStatus) return;
-        formStatus.textContent = msg;
+        formStatus.textContent = '';
+
+        if (!msg || !type) {
+            formStatus.className = 'form-status';
+            formStatus.setAttribute('role', 'status');
+            formStatus.setAttribute('aria-live', 'polite');
+            return;
+        }
+
+        if (type === 'error') {
+            formStatus.setAttribute('role', 'alert');
+            formStatus.setAttribute('aria-live', 'assertive');
+        } else {
+            formStatus.setAttribute('role', 'status');
+            formStatus.setAttribute('aria-live', 'polite');
+        }
+
+        formStatus.appendChild(document.createTextNode(msg));
+
+        if (options.fallbackHref && options.fallbackLabel) {
+            formStatus.appendChild(document.createElement('br'));
+            const fallbackLink = document.createElement('a');
+            fallbackLink.href = options.fallbackHref;
+            fallbackLink.target = '_blank';
+            fallbackLink.rel = 'noopener noreferrer';
+            fallbackLink.className = 'form-status-link';
+            fallbackLink.textContent = options.fallbackLabel;
+            formStatus.appendChild(fallbackLink);
+        }
+
         formStatus.className = `form-status ${type}`;
     }
 
@@ -431,8 +458,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const inquiryText = buildInquiryText(data);
             const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(inquiryText)}`;
 
-            const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+            const win = window.open(waUrl, '_blank');
             if (win) {
+                try {
+                    win.opener = null;
+                } catch (_) {
+                    // Cross-origin opener detachment already enforced or disallowed
+                }
                 showFormStatus(
                     getFormCopy(
                         'whatsappStatusMessage',
@@ -446,7 +478,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         'whatsappPopupBlockedMessage',
                         'הדפדפן חסם פתיחת חלון חדש ל-WhatsApp. ניתן ללחוץ על "העתקת פרטי הפנייה" או לפנות ישירות בטלפון/וואטסאפ.'
                     ),
-                    'error'
+                    'error',
+                    {
+                        fallbackHref: waUrl,
+                        fallbackLabel: 'פתיחת הודעת WhatsApp בחלון חדש'
+                    }
                 );
             }
         });
@@ -506,5 +542,40 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
+    }
+
+    // 5. IS 5568 Accessibility Statement Dialog
+    const a11yBtn = document.getElementById('a11yStatementBtn');
+    const a11yDialog = document.getElementById('accessibilityDialog');
+    const closeA11yBtn = document.getElementById('closeA11yDialog');
+
+    if (a11yBtn && a11yDialog) {
+        a11yBtn.addEventListener('click', () => {
+            if (typeof a11yDialog.showModal === 'function') {
+                a11yDialog.showModal();
+            } else {
+                a11yDialog.setAttribute('open', '');
+            }
+        });
+
+        if (closeA11yBtn) {
+            closeA11yBtn.addEventListener('click', () => {
+                if (typeof a11yDialog.close === 'function') {
+                    a11yDialog.close();
+                } else {
+                    a11yDialog.removeAttribute('open');
+                }
+            });
+        }
+
+        a11yDialog.addEventListener('click', (e) => {
+            if (e.target === a11yDialog) {
+                if (typeof a11yDialog.close === 'function') {
+                    a11yDialog.close();
+                } else {
+                    a11yDialog.removeAttribute('open');
+                }
+            }
+        });
     }
 });
